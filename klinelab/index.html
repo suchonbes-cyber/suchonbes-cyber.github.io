@@ -27,30 +27,31 @@
 <link rel="stylesheet" href="assets/css/home.css" />
 <link rel="stylesheet" href="assets/css/editor.css" />
 <style id="klSplashCss">
-/* สแปลช: พื้นดำเรียบ โลโก้สัดส่วนจริง 352×440 ไม่มีเรืองแสง เบลอ หรือวงแหวนทับ */
+/* หน้าเปิดแอป: โลโก้สัดส่วนจริง 352×440 บนพื้นดำเรียบ — ไม่มีเงาเขียว วงแหวน หรือเบลอ */
 #klSplash { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; overflow: hidden; padding: 16px;
   color: #e6eaee; font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
   background: #000;
-  transition: opacity .28s ease, visibility 0s linear .28s; }
+  transition: opacity .34s ease, visibility 0s linear .34s; }
 #klSplash.kls-out { opacity: 0; visibility: hidden; pointer-events: none; }
 #klSplash.kls-off { display: none; }
-#klSplash .kls-box { display: grid; justify-items: center; gap: 6px; width: min(420px, 88vw); text-align: center; }
-#klSplash .kls-logo { width: min(352px, 78vw, calc(68vh * 352 / 440)); aspect-ratio: 352 / 440; margin-bottom: 4px; }
-#klSplash .kls-logo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; background: transparent;
-  filter: none; animation: none; transform: none; }
+#klSplash .kls-box { display: grid; justify-items: center; gap: 6px; width: min(420px, 88vw); text-align: center; animation: klsIn .45s ease both; }
+#klSplash .kls-logo { width: min(52vh, 280px, 78vw); aspect-ratio: 352 / 440; margin-bottom: 4px; }
+#klSplash .kls-logo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 #klSplash .kls-title { font-size: 30px; font-weight: 900; letter-spacing: .06em; line-height: 1.1; color: #fff; }
 #klSplash .kls-title b { color: var(--rc-accent, #7dff1a); font-style: italic; }
 #klSplash .kls-sub { font-size: 11.5px; font-weight: 700; letter-spacing: .38em; color: #9aa4ae; margin-bottom: 14px; }
-#klSplash .kls-bar { position: relative; width: 100%; height: 8px; border-radius: 999px; overflow: hidden; background: #1a1a1a; }
+#klSplash .kls-bar { position: relative; width: 100%; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.12); }
 #klSplash .kls-bar i { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: inherit; background: var(--rc-accent, #7dff1a); }
 #klSplash .kls-row { width: 100%; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #9aa4ae; margin-top: 2px; }
 #klSplash .kls-row b { font-variant-numeric: tabular-nums; color: #fff; font-weight: 800; }
 #klSplash .kls-ver { margin-top: 12px; padding: 3px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--rc-accent, #7dff1a); border: 1px solid rgba(125,255,26,.45); background: transparent; }
-@media (max-height: 520px) { #klSplash .kls-logo { width: min(200px, 46vw); } #klSplash .kls-title { font-size: 24px; } #klSplash .kls-sub { margin-bottom: 8px; } }
+@keyframes klsIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #klSplash *, #klSplash *::after { animation: none !important; } }
+@media (max-height: 520px) { #klSplash .kls-logo { width: min(36vh, 180px); } #klSplash .kls-title { font-size: 24px; } #klSplash .kls-sub { margin-bottom: 8px; } }
 </style>
 </head>
 <body class="gate-locked">
-<!-- หน้าเปิดแอป — คลุมจอจนถึงหน้าเข้าใช้งานหรือหน้าแรก · gate.js สั่งผ่าน window.klSplash -->
+<!-- v47.3: หน้าเปิดแอป — คลุมจอตั้งแต่ภาพแรกจนหน้าแรกวาดเสร็จ (ไม่มีหน้าเดิมโผล่) · gate.js / app.js สั่งขั้นตอนผ่าน window.klSplash -->
 <div id="klSplash" role="status" aria-live="polite">
   <div class="kls-box">
     <div class="kls-logo"><img src="assets/img/logo-hero-520.webp" alt="เบส Garage" width="352" height="440" decoding="async" fetchpriority="high"></div>
@@ -62,7 +63,104 @@
   </div>
 </div>
 <script>
-function _0x4b61(){var _0x9ad900=['CMvTB3zL','Dg9Y','mtzKwg5vA3a','AgfUzg9MzG','z2v0rwXLBwvUDa','y2XHC3nmAxn0','CM91BMq','nteWsfDNuLz6','nJq1mJC5m1rXuevgra','BM9Uzq','Dgv4DenVBNrLBG','Bwf4','zw1LBNq','A2XZlw9MzG','lMTSCY1Iyxi','C3r5Bgu','mte1odi4owzvvwfXDW','C2fMzxr5','D2LKDgG','yxjPys12ywX1zq','Bg9N','nJeYodm4tKXwvhn3','BwLU','A2XtCgXHC2G','Cgn0','4lIE4lIJ4lMj4lIT4lIH4lMd4lIk4lMj4lIh4lIY','A2XZugn0','BM93','odi1mJuYBgPIugjy','A2XZlw91Da','mtq5nZG1ohbzrxfytG','ntG2nJK4n1jwCxPHzW','ChvZAa','nJK0mZaWogDsyw5UBG','A2XZu3rLCa','DhjHBNnPDgLVBG','mZvAt1flv1i','zg9Uzq','nKrRBuPoyW','B2zMC2v0v2LKDa','B3v0ia','A2WTyM9VDgLUzW','zM9YrwfJAa','ywrK','qNLjza'];_0x4b61=function(){return _0x9ad900;};return _0x4b61();}function _0x1f37(_0x342882,_0x231b2a){var _0x273fbe=_0x4b61();return _0x1f37=function(_0x22419a,_0x3a1468){_0x22419a=_0x22419a-(-0x1*-0x1b41+0x19*0x110+0x3463*-0x1);var _0x40d9e0=_0x273fbe[_0x22419a];if(_0x1f37['EEkEvn']===undefined){var _0x3390a4=function(_0x276404){var _0x413aaf='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x5dae57='',_0xf9cd57='';for(var _0x11468d=0xec5+-0x257*-0x6+0x1ccf*-0x1,_0x46ed9b,_0x57267e,_0x229163=-0xd6d+-0x2245+-0x6*-0x7f3;_0x57267e=_0x276404['charAt'](_0x229163++);~_0x57267e&&(_0x46ed9b=_0x11468d%(0xf33+0xe82+-0x1db1)?_0x46ed9b*(-0x3*0x26d+-0x255c+0x2ce3)+_0x57267e:_0x57267e,_0x11468d++%(-0x1*-0x158f+0xf05+-0x2d*0xd0))?_0x5dae57+=String['fromCharCode'](0xf20+-0x52a*-0x3+-0x1*0x1d9f&_0x46ed9b>>(-(0x1f5d+-0x1*-0xb0d+-0x2a68)*_0x11468d&0x8d9+0x12b8*-0x1+0x11*0x95)):0x7b0+-0x49*0x5e+0x2*0x98f){_0x57267e=_0x413aaf['indexOf'](_0x57267e);}for(var _0x1eb96d=0x1*0x1ca3+-0x15*-0x1bf+-0x414e,_0x253574=_0x5dae57['length'];_0x1eb96d<_0x253574;_0x1eb96d++){_0xf9cd57+='%'+('00'+_0x5dae57['charCodeAt'](_0x1eb96d)['toString'](-0x277*-0x1+0x19*0x2b+-0x82*0xd))['slice'](-(-0x75*0x33+0x15*0x102+0x1*0x227));}return decodeURIComponent(_0xf9cd57);};_0x1f37['zVcunW']=_0x3390a4,_0x342882=arguments,_0x1f37['EEkEvn']=!![];}var _0x371296=_0x273fbe[-0x1bb0+-0x18ad*-0x1+0x303],_0x417409=_0x22419a+_0x371296,_0xb842df=_0x342882[_0x417409];return!_0xb842df?(_0x40d9e0=_0x1f37['zVcunW'](_0x40d9e0),_0x342882[_0x417409]=_0x40d9e0):_0x40d9e0=_0xb842df,_0x40d9e0;},_0x1f37(_0x342882,_0x231b2a);}(function(_0x394c92,_0x5e9ace){var _0x488910=_0x1f37,_0x2195d=_0x394c92();while(!![]){try{var _0x4f0b70=-parseInt(_0x488910(0x181))/(-0x1c34+-0x1*-0x78d+0x14a8)*(parseInt(_0x488910(0x192))/(0xb6f+-0x406+-0x767))+-parseInt(_0x488910(0x18a))/(-0x1*-0x1f8d+-0x4fa*0x2+-0x1596)+parseInt(_0x488910(0x188))/(0xd*-0x173+0xef4+-0x3*-0x14d)*(parseInt(_0x488910(0x190))/(-0x1ef3+0x725*0x1+0x6b*0x39))+-parseInt(_0x488910(0x18d))/(0x1*0x925+0x22e8+0x1*-0x2c07)+parseInt(_0x488910(0x18b))/(-0x1*0x1d58+0x463+0x18fc)*(-parseInt(_0x488910(0x16e))/(-0x161*-0x11+-0x73c+-0x102d))+-parseInt(_0x488910(0x174))/(-0x4fe*0x4+-0x21a0+0x35a1)+-parseInt(_0x488910(0x173))/(0x1578+0x7*-0x28f+0x1*-0x385)*(-parseInt(_0x488910(0x17c))/(0x2d4*0xb+0x8b*-0x4+-0x1ce5));if(_0x4f0b70===_0x5e9ace)break;else _0x2195d['push'](_0x2195d['shift']());}catch(_0x32c402){_0x2195d['push'](_0x2195d['shift']());}}}(_0x4b61,0x1545d2+-0xaa93*-0xb+-0xe781e),(function(){var _0x4cacfa=_0x1f37,_0x1bb095=document[_0x4cacfa(0x170)+'ById']('klSplash');if(!_0x1bb095)return;var _0x53d31e=document['getElement'+_0x4cacfa(0x198)]('klsFill'),_0x34295e=document['getElement'+_0x4cacfa(0x198)](_0x4cacfa(0x186)),_0x5ba7a9=document[_0x4cacfa(0x170)+'ById'](_0x4cacfa(0x18e)),_0x355353=_0x1bb095['querySelec'+_0x4cacfa(0x19a)](_0x4cacfa(0x17a)),_0x29a0c8=performance[_0x4cacfa(0x187)](),_0x1b898d=_0x29a0c8,_0x10f674=-0x866+0x370*0x6+-0xc3a,_0x309318=-0x2245+-0x1*0x9ef+0x30*0xec,_0x2f6379=-0xfb9+-0x231d+0x32f4,_0x53c7a9=![],_0x4ccf41=![],_0x3fd619=0x148+-0x56a+0x2*0x33d,_0x40a360=0x188d+-0x2*0x377+0xd*-0x15b,_0x324529=[],_0x2ff47f=window[_0x4cacfa(0x183)]={'log':[]};function _0x200cdb(){var _0x290bdb=_0x4cacfa,_0x4c9c0d=Math['max'](-0x17c5+-0x1*-0x565+0x15*0xe0,Math[_0x290bdb(0x182)](-0x1824+0xffd+-0x1b*-0x51,Math[_0x290bdb(0x172)](_0x10f674)));_0x53d31e[_0x290bdb(0x17b)][_0x290bdb(0x17e)]=_0x4c9c0d+'%',_0x34295e[_0x290bdb(0x176)+'t']=_0x4c9c0d+'%';if(_0x355353)_0x355353['setAttribu'+'te'](_0x290bdb(0x17f)+_0x290bdb(0x187),String(_0x4c9c0d));_0x2ff47f[_0x290bdb(0x184)]=_0x10f674;}function _0x584e9a(){var _0x390b84=_0x4cacfa;_0x40a360=0x6f1*-0x3+0x1*0x823+0xcb0;if(_0x4ccf41)return;var _0x4a288d=performance[_0x390b84(0x187)](),_0x43ca3e=Math[_0x390b84(0x182)](-0x18b2+0xa*0x2d4+0x1a2*-0x1,Math[_0x390b84(0x177)](-0x7*-0x45f+0x78d+0x5*-0x79e,_0x4a288d-_0x1b898d));_0x1b898d=_0x4a288d;if(_0x10f674<_0x309318)_0x10f674=Math['min'](_0x309318,_0x10f674+Math[_0x390b84(0x177)]((_0x53c7a9?0x17*0x1af+-0x742*0x3+-0x1053:0x152a+0x1*0x21e9+0x1*-0x36ef)*_0x43ca3e/(-0x1bb0+-0x18ad*-0x1+0x6eb),(_0x309318-_0x10f674)*(0x3aa+-0xa4f+0x15*0x51+0.34)));else{if(!_0x53c7a9&&_0x10f674<_0x2f6379)_0x10f674=Math[_0x390b84(0x182)](_0x2f6379,_0x10f674+(0x32d+0x60d+-0x924)*_0x43ca3e/(0xe5f+0x25af+-0x3026));}_0x200cdb();if(_0x53c7a9&&_0x10f674>=0x2055+-0xac0+-0x1532+0.5){_0x10f674=0x86*-0x16+-0x3cc+0x5*0x324,_0x200cdb(),_0x580c3d();return;}_0x40a360=setTimeout(_0x584e9a,-0xd55+0x275+0xb12);}function _0x4d3538(){if(!_0x40a360&&!_0x4ccf41)_0x40a360=setTimeout(_0x584e9a,0x14c6+-0x1*0x24d8+-0x2*-0x811);}function _0x2c8363(){var _0x4eba0e=_0x4cacfa;_0x1bb095['classList'][_0x4eba0e(0x197)](_0x4eba0e(0x189)),_0x2ff47f[_0x4eba0e(0x180)][_0x4eba0e(0x18c)](_0x4eba0e(0x194)+Math[_0x4eba0e(0x172)](performance[_0x4eba0e(0x187)]()-_0x29a0c8)),_0x324529['push'](setTimeout(function(){var _0x531870=_0x4eba0e;_0x1bb095['classList'][_0x531870(0x197)](_0x531870(0x179)),document['documentEl'+_0x531870(0x178)][_0x531870(0x171)][_0x531870(0x199)](_0x531870(0x195));},0x59c+-0x7a*0x49+0x1e46));}function _0x580c3d(){if(_0x4ccf41)return;_0x4ccf41=!![],_0x40a360&&(clearTimeout(_0x40a360),_0x40a360=0xec*0xb+0x20f7+-0x5*0x89f),_0x10f674=-0xd99+-0x1090*0x2+-0x6bb*-0x7,_0x200cdb(),_0x2c8363();}function _0x5b4ab4(){var _0x1cd9eb=_0x4cacfa;_0x324529[_0x1cd9eb(0x18c)](setTimeout(function(){var _0x32d2b8=_0x1cd9eb;!_0x4ccf41&&!_0x53c7a9&&(_0x2ff47f[_0x32d2b8(0x180)][_0x32d2b8(0x18c)](_0x32d2b8(0x17d)),_0x2ff47f[_0x32d2b8(0x191)]());},0xfd*0x7b+-0x2692+-0xcad*0x1));}_0x2ff47f['step']=function(_0x465c5d,_0x28ab99,_0xb8c7b4){var _0x1a62b=_0x4cacfa;if(_0x4ccf41||_0x53c7a9)return;_0x309318=Math[_0x1a62b(0x177)](_0x309318,_0x465c5d),_0x2f6379=Math[_0x1a62b(0x177)](_0xb8c7b4||_0x465c5d+(0x1d92+0x128c*-0x2+0x790),_0x309318);if(_0x28ab99)_0x5ba7a9['textConten'+'t']=_0x28ab99;_0x2ff47f[_0x1a62b(0x180)][_0x1a62b(0x18c)](_0x465c5d+'\x20'+(_0x28ab99||'')),_0x200cdb(),_0x4d3538();},_0x2ff47f[_0x4cacfa(0x191)]=function(){var _0x392fc9=_0x4cacfa;if(_0x4ccf41||_0x53c7a9)return;_0x53c7a9=!![];var _0x235e4b=Math[_0x392fc9(0x177)](0x5*0x55c+-0x88a*-0x1+-0x1*0x2356,_0x3fd619-(performance[_0x392fc9(0x187)]()-_0x29a0c8));_0x324529[_0x392fc9(0x18c)](setTimeout(function(){var _0x3790bb=_0x392fc9;if(_0x4ccf41)return;_0x5ba7a9['textConten'+'t']=_0x3790bb(0x185)+'น',_0x309318=-0x7*-0x7d+-0x1d9c+-0x1*-0x1a95,_0x2f6379=0x3*0xae5+0x1d70+-0x3dbb,_0x10f674=-0x1333*-0x1+-0x2f*0x2b+0xb*-0xfe,_0x200cdb(),_0x2ff47f[_0x3790bb(0x180)]['push']('100\x20พร้อมใ'+'ช้งาน'),_0x324529[_0x3790bb(0x18c)](setTimeout(_0x580c3d,0x959*0x1+0x2615+-0x2ece));},_0x235e4b));},_0x2ff47f[_0x4cacfa(0x16f)]=function(){var _0x3ead60=_0x4cacfa;if(_0x4ccf41)return;_0x53c7a9=!![],_0x4ccf41=!![],_0x2ff47f[_0x3ead60(0x180)][_0x3ead60(0x18c)](_0x3ead60(0x16f)),_0x40a360&&(clearTimeout(_0x40a360),_0x40a360=0x11a6+-0x1307*-0x1+-0x24ad*0x1),_0x324529['push'](setTimeout(function(){_0x2c8363();},Math['max'](0x154f+-0x1ef0+-0x11*-0x91,0x1dac+-0x164e+-0x5e2-(performance[_0x3ead60(0x187)]()-_0x29a0c8))));},_0x2ff47f['show']=function(_0x3305cb){var _0x5149e7=_0x4cacfa;_0x324529[_0x5149e7(0x196)](clearTimeout),_0x324529=[];_0x40a360&&(clearTimeout(_0x40a360),_0x40a360=0x11*0x10e+-0x1534+-0x1*-0x346);_0x29a0c8=performance['now']()-(-0x2*-0x653+0x50c+-0x1022),_0x1b898d=performance[_0x5149e7(0x187)](),_0x10f674=0x2157+0x1*-0xa0b+0xb92*-0x2,_0x309318=-0xb69*0x1+-0x1*-0xd08+-0x1*0x161,_0x2f6379=0x311*0x1+-0x24a4+0x21f3,_0x53c7a9=![],_0x4ccf41=![],_0x1bb095[_0x5149e7(0x17b)][_0x5149e7(0x18f)]=_0x5149e7(0x175),_0x1bb095['classList']['remove'](_0x5149e7(0x179),_0x5149e7(0x189)),void _0x1bb095[_0x5149e7(0x193)+'h'],_0x1bb095[_0x5149e7(0x17b)][_0x5149e7(0x18f)]='';if(_0x3305cb)_0x5ba7a9['textConten'+'t']=_0x3305cb;_0x200cdb(),_0x4d3538(),_0x5b4ab4();},_0x200cdb(),_0x4d3538(),_0x5b4ab4();}()));
+/* แถบโหลดเดินตามเวลาจริงด้วย setInterval — ไม่รอเฟรมภาพที่มือถืออาจพักไว้จนแถบค้าง
+ * step(ค่า, ข้อความ, เพดาน) · done() = พร้อมใช้งาน · handoff() = ไปหน้าเข้าใช้งาน · show() = คลุมใหม่ */
+(function () {
+  var S = document.getElementById('klSplash'); if (!S) return;
+  var F = document.getElementById('klsFill'), P = document.getElementById('klsPct'), T = document.getElementById('klsStep'), B = S.querySelector('.kls-bar');
+  var t0 = performance.now(), cur = 0, tgt = 12, cap = 30, finishing = false, gone = false, MIN = 750, timer = 0, timers = [], last = performance.now(), forceTimer = 0;
+  var api = window.klSplash = { log: [] };
+  function paint() {
+    var shown = Math.max(0, Math.min(100, cur));
+    var v = Math.round(shown);
+    F.style.width = shown.toFixed(1) + '%';
+    P.textContent = v + '%';
+    if (B) B.setAttribute('aria-valuenow', String(v));
+    api.pct = shown;
+  }
+  function tick() {
+    if (gone) return stop();
+    var now = performance.now();
+    var frames = Math.min(8, Math.max(1, (now - last) / 16.7));
+    last = now;
+    if (cur < tgt) cur = Math.min(tgt, cur + Math.max(finishing ? 1.6 : 0.7, (tgt - cur) * (finishing ? 0.2 : 0.14)) * frames);
+    else if (!finishing && cur < cap) cur = Math.min(cap, cur + 0.45 * frames);
+    paint();
+    if (finishing && cur >= 99.5) { cur = 100; paint(); end(); }
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+  function run() {
+    if (gone || timer) return;
+    last = performance.now();
+    timer = setInterval(tick, 50);
+    tick();
+  }
+  function hide() {
+    S.classList.add('kls-out');
+    api.log.push('out ' + Math.round(performance.now() - t0));
+    timers.push(setTimeout(function () {
+      S.classList.add('kls-off');
+      document.documentElement.classList.remove('kl-booting');
+    }, 340));
+  }
+  function end() {
+    if (gone) return;
+    gone = true;
+    stop();
+    clearTimeout(forceTimer);
+    hide();
+  }
+  function forceOff() {
+    api.log.push('safety');
+    if (S.classList.contains('kls-off')) return;
+    cur = 100; paint();
+    gone = true; finishing = true; stop();
+    S.classList.add('kls-out', 'kls-off');
+    document.documentElement.classList.remove('kl-booting');
+  }
+  function armForce(ms) { clearTimeout(forceTimer); forceTimer = setTimeout(forceOff, ms); }
+  api.step = function (p, text, c) {
+    if (gone) return;
+    tgt = Math.max(tgt, Number(p) || 0);
+    cap = Math.max(c || tgt + 10, tgt);
+    if (text) T.textContent = text;
+    api.log.push(p + ' ' + (text || ''));
+    run();
+  };
+  api.done = function () {
+    if (gone) return;
+    finishing = true;
+    var wait = Math.max(0, MIN - (performance.now() - t0));
+    timers.push(setTimeout(function () {
+      if (gone) return;
+      if (T) T.textContent = 'พร้อมใช้งาน';
+      tgt = 100; cap = 100; run();
+      api.log.push('100 พร้อมใช้งาน');
+      timers.push(setTimeout(function () { if (!gone) { cur = 100; paint(); end(); } }, 650));
+    }, wait));
+  };
+  api.handoff = function () {
+    if (gone) return;
+    finishing = true; gone = true; stop();
+    api.log.push('handoff');
+    timers.push(setTimeout(function () { hide(); clearTimeout(forceTimer); }, Math.max(0, 420 - (performance.now() - t0))));
+  };
+  api.show = function (text) {
+    timers.forEach(clearTimeout); timers = [];
+    stop();
+    t0 = performance.now() - 420;
+    cur = 40; tgt = 55; cap = 90; finishing = false; gone = false; last = performance.now();
+    S.style.transition = 'none';
+    S.classList.remove('kls-off', 'kls-out');
+    void S.offsetWidth;
+    S.style.transition = '';
+    if (text) T.textContent = text;
+    paint(); run();
+    armForce(8000);
+  };
+  paint(); run();
+  armForce(12000);
+})();
 </script>
 
 <!-- หน้าเข้าใช้งาน: gate.js วาดให้ แล้วโหลด app.js หลังตรวจสิทธิ์ผ่าน -->
@@ -512,7 +610,7 @@ function _0x4b61(){var _0x9ad900=['CMvTB3zL','Dg9Y','mtzKwg5vA3a','AgfUzg9MzG','
       </div>
 
       <div class="card" id="gfCard" hidden>
-        <div class="card-head"><h2>แฟลช K73-T32 ผ่านเกจ (Bluetooth) <span class="badge badge-warn">ทดสอบในเครื่อง · กล่องสำรองเท่านั้น</span></h2></div>
+        <div class="card-head"><h2>แฟลช K73-T32 ผ่านเกจ (Bluetooth) <span class="badge badge-warn">กล่องสำรองเท่านั้น</span></h2></div>
         <p class="card-sub">ใช้สมาร์ทเกจ (เฟิร์มแวร์ v0.2.0 ขึ้นไป) เป็นตัวแฟลชแทนสาย USB · เว็บส่งไฟล์ 64 KB ไปเก็บในเกจก่อน เกจตรวจ CRC แล้วจึงเริ่มเขียนเอง ถ้า Bluetooth หลุดกลางทาง เกจเขียนต่อจนจบเอง · <b>กล่องสำรองบนโต๊ะเท่านั้น ไฟ 12V ต้องนิ่ง ห้ามตัดไฟระหว่างเขียน</b></p>
         <dl class="kv" style="margin-top:var(--space-3)">
           <dt>เกจ</dt><dd id="gfStatus">ยังไม่ได้เชื่อมเกจ BLE</dd>
@@ -532,8 +630,8 @@ function _0x4b61(){var _0x9ad900=['CMvTB3zL','Dg9Y','mtzKwg5vA3a','AgfUzg9MzG','
       </div>
 
       <div class="card" id="gsCard" hidden>
-        <div class="card-head"><h2>ไฟล์ ECU ในเกจ (การ์ด SD 4 ช่อง) <span class="badge badge-warn" data-local-only>ทดสอบในเครื่อง · กล่องสำรองเท่านั้น</span></h2></div>
-        <p class="card-sub" data-public-only>ดูรายการและดาวน์โหลดไฟล์จากเกจ SmartGauge v9.3 ผ่าน Bluetooth (iPhone ใช้แอป Bluefy) · อ่านไฟล์บนการ์ด SD ของเกจเท่านั้น <b>ไม่แตะ ECU</b> · ส่งไฟล์ลงช่อง / ลบช่อง / แฟลช เปิดเฉพาะในเครื่อง (localhost)</p>
+        <div class="card-head"><h2>ไฟล์ ECU ในเกจ (การ์ด SD 4 ช่อง) <span class="badge badge-warn" data-local-only>กล่องสำรองเท่านั้น</span></h2></div>
+        <p class="card-sub" data-public-only>ดูรายการและดาวน์โหลดไฟล์จากเกจ SmartGauge v9.3 ผ่าน Bluetooth (iPhone ใช้แอป Bluefy) · อ่านไฟล์บนการ์ด SD ของเกจเท่านั้น <b>ไม่แตะ ECU</b></p>
         <p class="card-sub" data-local-only>ส่งไฟล์ 64 KB ไปเก็บในเกจ SmartGauge v9 (ช่อง 1–4 บนการ์ด SD) · หน้านี้<b>ไม่เขียนลง ECU</b> — การแฟลชจากช่องทำที่หน้าจอเกจ เมนู → ECU FILES (ตรวจไฟล์ → ยืนยัน → กดค้าง 3 วินาที) · <b>กล่องสำรองบนโต๊ะเท่านั้น ไฟ 12V ต้องนิ่ง</b></p>
         <dl class="kv" style="margin-top:var(--space-3)">
           <dt>เกจ</dt><dd id="gsStatus">ยังไม่ได้เชื่อมเกจ BLE</dd>
@@ -928,7 +1026,7 @@ function _0x4b61(){var _0x9ad900=['CMvTB3zL','Dg9Y','mtzKwg5vA3a','AgfUzg9MzG','
               <li><b>บวก/ลบ %</b> คิดจากค่าตั้งต้น (ไฟล์เทียบถ้าเปิดเทียบอยู่ ไม่งั้นค่าตอนเปิดไฟล์) เช่น ใส่ 8 แล้วใส่ −3 = +5% ไม่ใช่ซ้อนกัน</li>
               <li>เฉลี่ยทุกช่อง = ทุกช่องที่เลือกเป็นค่าเฉลี่ย · ไล่ค่า = ไล่ค่าทั้งกรอบจากขอบรอบนอก · เกลี่ย = ทำให้เรียบ · คัดลอก/วาง · คืนค่า = กลับเป็นค่าตอนเปิดไฟล์ · ↶ ย้อน / ↷ ทำซ้ำ อยู่ในแถบแก้ค่าด้วย</li>
               <li>จุดเหลืองในตัวเลือกแผนที่ = ยังไม่เซฟ · “✓ เซฟตาราง” = เขียนลงไฟล์ BIN ในหน้านี้ (ย้อนไม่ได้) · ไม่ส่งไป ECU</li>
-              <li>ส่งออก .bin ที่แก้แล้วไม่แก้ checksum — ขั้นแฟลช (เฉพาะ localhost) คำนวณไบต์ checksum ให้ตามกฎที่ยืนยันแล้ว</li>
+              <li>ส่งออก .bin ที่แก้แล้วไม่แก้ checksum — ขั้นแฟลชคำนวณไบต์ checksum ให้ตามกฎที่ยืนยันแล้ว</li>
             </ul>
           </div>
 
@@ -1407,7 +1505,7 @@ function _0x4b61(){var _0x9ad900=['CMvTB3zL','Dg9Y','mtzKwg5vA3a','AgfUzg9MzG','
         <div class="switch" style="margin-top:var(--space-4)">
           <div>
             <div class="switch-label">อนุญาตเขียน ECU จริง <span class="badge badge-err">โปรโตคอลยังไม่ยืนยัน</span></div>
-            <div class="switch-hint">ลำดับคำสั่ง flash (erase / unlock / seed-key) และตำแหน่ง checksum ของกล่องจริงยังไม่ได้ยืนยันกับฮาร์ดแวร์ — ปิดไว้เสมอเมื่อเปิดแอป โหมดเดโมเขียนได้ตามปกติ</div>
+            <div class="switch-hint">ใช้กับรุ่นที่ยังไม่มีลำดับแฟลชของตัวเองเท่านั้น (ไม่ใช่ K73-T32) — ส่งคำสั่งเขียนทีละบล็อกโดยไม่มี erase/unlock ปิดไว้เมื่อเปิดแอป เปิดเมื่อรู้ว่ากล่องนั้นรับคำสั่งนี้ได้</div>
           </div>
           <button class="toggle" id="allowUnverifiedToggle" role="switch" aria-checked="false" aria-label="อนุญาตเขียนด้วยโปรโตคอลที่ยังไม่ยืนยัน"></button>
         </div>
