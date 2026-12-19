@@ -301,6 +301,9 @@ html:has(body.race-on) { overflow: hidden; }
 .rc-readst { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--rc-accent); border-radius: 8px; }
 .rc-readst[data-fail="1"] { border-color: var(--rc-red); }
 .rc-readhead { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.rc-bleread { display: grid; gap: 6px; }
+.rc-bleattn { margin: 0; padding: 10px 12px; border: 2px solid var(--rc-gold); border-radius: 8px; background: rgba(224,179,22,.18); color: #ffe7a1; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.rc-bleread[data-run="1"] { box-shadow: 0 0 12px var(--rc-glow); }
 .rc-note-alert { padding: 8px 10px; border: 1px solid var(--rc-red); border-radius: 8px; background: rgba(255,59,59,.12); color: #ffb3b3; font-size: 12px; }
 .rc-flgrid { flex: 1; display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px; min-height: 0; }
 .rc-flib, .rc-fljob { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; }
