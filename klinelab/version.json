@@ -1,7 +1,7 @@
 {
-  "web": "klinelab-v48-ble-gatt-fix",
+  "web": "klinelab-v48-ui-landscape-fix",
   "label": "v48",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "apk": {
     "versionCode": 2,
     "versionName": "1.1.0"
@@ -24,6 +24,7 @@
     "ดูดไฟล์ ECU ผ่าน SmartGauge BLE (เฟิร์มแวร์ v9.4.2) จากหน้า FLASH — ดูความคืบหน้า ยกเลิก และดึงไฟล์เข้าแอปได้",
     "อ่านและล้างรหัสเสีย (DTC) ผ่าน SmartGauge BLE ได้จากหน้ารหัสเสีย เมื่อเกจเป็นเฟิร์มแวร์ v9.4.5 ขึ้นไป",
     "แก้การอ่านรหัสเสียผ่าน SmartGauge BLE ให้ข้าม timestamp 5 ไบต์ของแพ็กเก็ต 'C' และแจ้งเมื่อเกจยังไม่พบ ECU",
-    "แก้ดึงไฟล์จากเกจเข้าแอปบน Android Chrome ไม่ให้ชนคำสั่ง Bluetooth (GATT operation already in progress)"
+    "แก้ดึงไฟล์จากเกจเข้าแอปบน Android Chrome ไม่ให้ชนคำสั่ง Bluetooth (GATT operation already in progress)",
+    "หน้าแรกบน iPhone แนวนอน: การ์ดไม่ทับกัน เลื่อนดูได้ครบ · ตัวเลือกตารางอยู่ติดหัวตารางจูน"
   ]
 }

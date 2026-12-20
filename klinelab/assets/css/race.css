@@ -388,6 +388,10 @@ html:has(body.race-on) { overflow: hidden; }
   .rc-plates .rc-plate.rc-sm:last-child { grid-column: 1 / -1; }
   .rc-plate b { font-size: 20px; }
 }
+@media (max-height: 500px) and (orientation: landscape) {
+  .race[data-screen='home'] .rc-main { overflow: auto; }
+  .rc-home { overflow: visible; }
+}
 @media (max-height: 460px) and (orientation: landscape) {
   .rc-plates { gap: 8px; padding: 8px 10px 2px; }
   .rc-plate { padding: 8px 10px; border-radius: 14px; }

@@ -169,3 +169,52 @@
 html[data-theme='light'] .rh-3d .rh-3dwall.a { fill: rgba(150,160,175,.55); }
 html[data-theme='light'] .rh-3d .rh-3dwall.b { fill: rgba(120,130,145,.6); }
 
+/* iPhone landscape (844×390 / 932×430): ความกว้าง > 720 จึงโดนกฎแท็บเล็ต
+ * การ์ดใหญ่ min-height 250px แต่กริดถูกบีบในจอเตี้ย แถวล่างจึงวาดทับแถวบน
+ * ให้ทุกส่วนสูงตามเนื้อหา แล้วเลื่อนในหน้าปกติ — ไม่บีบแถวและไม่ทับกัน */
+@media (orientation: landscape) and (max-height: 500px) {
+  .race[data-screen='home'] .rc-main { overflow: auto; -webkit-overflow-scrolling: touch; }
+  .rh, .rc-home.rh {
+    overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    min-height: 0; height: auto;
+  }
+  .rh-strip {
+    padding: 6px 10px 0; gap: 6px; overflow-x: auto; flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rh-pill {
+    flex: 0 0 auto; min-width: 96px; max-width: none; padding: 4px 10px;
+  }
+  .rh-pill b { font-size: 12px; }
+  .rh-pill small { font-size: 10px; }
+  .rh-grid {
+    flex: none; min-height: min-content; height: auto;
+    grid-template-rows: none; grid-auto-rows: auto;
+    align-content: start; gap: 8px; padding: 8px 10px 12px;
+  }
+  .rh-bigs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: none; grid-auto-rows: auto; gap: 8px; min-height: 0;
+  }
+  .rh-lg {
+    min-height: 0; padding: 8px 10px; gap: 4px;
+    grid-template-rows: auto auto auto;
+  }
+  .rh-lg .rh-prev { height: auto; min-height: 68px; max-height: 88px; }
+  .rh-lg .rh-prev > svg { height: auto; max-height: 68px; }
+  .rh-lg .rh-tt small, .rh-tag, .rh-go { display: none; }
+  .rh-ic { width: 30px; height: 30px; border-radius: 9px; }
+  .rh-ic svg { width: 18px; height: 18px; }
+  .rh-tt b { font-size: 15px; }
+  .rh-smalls {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px; min-height: 0;
+  }
+  .rh-sm { min-height: 68px; padding: 8px; gap: 4px 8px; }
+  .rh-sm .rh-ic { width: 32px; height: 32px; }
+  .rh-sm .rh-ic svg { width: 18px; height: 18px; }
+  .rh-sm .rh-tt small { -webkit-line-clamp: 1; }
+  .rh-sv { padding: 3px 8px; font-size: 11px; }
+  .rh .rc-homever { padding: 0 12px 10px; }
+}
+
