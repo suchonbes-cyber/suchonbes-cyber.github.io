@@ -949,7 +949,6 @@
             <button class="btn btn-sm" id="mapOpenBin" title="เปิดไฟล์ .bin (32KB/64KB) จากเครื่อง"><svg><use href="#i-file" /></svg>เปิดไฟล์ BIN</button>
             <button class="btn btn-sm" id="mapOpenPair" title="เลือกไฟล์ BIN และ XDF ของรุ่นนั้นพร้อมกัน (K73-T32 / K26-B02 / K03-H01)"><svg><use href="#i-file" /></svg>เปิด BIN + XDF</button>
             <button class="btn btn-sm mt-save" id="mapSaveTable" disabled title="เขียนค่าที่แก้ลงไฟล์ BIN ในหน้านี้ (ไม่ได้ส่งไป ECU)">✓ เซฟตาราง</button>
-            <select class="select mt-picker" id="mapPicker" aria-label="เลือกแผนที่"></select>
             <button class="icon-btn" id="mapFull" aria-label="เต็มจอ" title="เต็มจอ"><svg><use href="#i-grid" /></svg></button>
             <button class="icon-btn" id="mapHelp" aria-label="วิธีใช้" title="วิธีใช้">?</button>
           </div>
@@ -1173,6 +1172,7 @@
 
           <div class="card mt-grid-card">
             <div class="card-head">
+              <select class="select mt-picker" id="mapPicker" aria-label="เลือกแผนที่"></select>
               <span class="badge mono" id="mapDims">—</span>
               <span class="spacer"></span>
               <button type="button" class="chip-btn" id="mapZoneChip" aria-pressed="false" title="ระบายสีโซนจูนบนตาราง">◧ โซนจูน</button>

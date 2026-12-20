@@ -94,7 +94,12 @@ table.map th.is-live-h { background: #1f5a2a !important; color: var(--text-stron
   body.is-editor .mt-titlebox { flex: 1 1 auto; min-width: 0; }
   body.is-editor .mt-titlebox h1 { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.is-editor .mt-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  body.is-editor #mapPicker { display: none; }
+  body.is-editor #mapPicker {
+    display: block; width: 100%; max-width: none; flex: 1 1 100%;
+    min-height: 40px; height: 40px; font-size: 14px;
+  }
+  body.is-editor .mt-grid-card > .card-head { gap: 6px; }
+  body.is-editor .mt-grid-card > .card-head .mt-picker { order: -1; }
   body.is-editor .mt-head .btn, body.is-editor .mt-head .icon-btn { min-height: 36px; height: 36px; flex: none; }
   body.is-editor .mt-head .icon-btn { width: 36px; }
   body.is-editor .mt-grid-card { padding: 8px; }
@@ -124,24 +129,24 @@ table.map th.is-live-h { background: #1f5a2a !important; color: var(--text-stron
 }
 /* แนวตั้ง: แถบไอคอนล่าง เลื่อนแนวนอนได้ */
 @media (max-width: 979px) and (orientation: portrait) {
-  body.is-editor main { padding-bottom: calc(70px + var(--mtth, 0px) + env(safe-area-inset-bottom)); }
+  body.is-editor main { padding-bottom: calc(128px + var(--mtth, 0px) + env(safe-area-inset-bottom)); }
   /* แถบแก้ค่าเปิดอยู่: เผื่อที่ท้ายหน้าให้เลื่อนตารางขึ้นมาอยู่เหนือแถบได้ */
-  body.is-editor:has(#mtTools[data-open='true']) main { padding-bottom: calc(70px + var(--mtth, 0px) + 300px + env(safe-area-inset-bottom)); }
+  body.is-editor:has(#mtTools[data-open='true']) main { padding-bottom: calc(128px + var(--mtth, 0px) + 300px + env(safe-area-inset-bottom)); }
   body.is-editor .mt-rail { left: 0; right: 0; bottom: 0; top: auto; height: calc(62px + env(safe-area-inset-bottom)); padding: 4px 4px env(safe-area-inset-bottom); flex-direction: row; overflow-x: auto; gap: 2px; border-top: 1px solid var(--line); }
   body.is-editor .mt-btn { min-width: 56px; min-height: 54px; font-size: 10px; flex: 0 0 auto; }
   body.is-editor .mt-sep { width: 1px; height: auto; margin: 6px 2px; }
   body.is-editor .mt-head { flex-wrap: wrap; }
   body.is-editor .mt-titlebox { flex: 1 1 100%; }
   body.is-editor .mm-live { max-width: 100%; }
-  body.is-editor .mm-listbtn { flex: 1 1 auto !important; }
-  body.is-editor .mt-grid-card .tbl-scroll { max-height: calc(100dvh - 350px - var(--mtth, 0px)); min-height: 150px; }
+  body.is-editor .mm-listbtn { display: none !important; }
+  body.is-editor .mt-grid-card .tbl-scroll { max-height: calc(100dvh - 540px - var(--mtth, 0px)); min-height: 160px; }
   body.is-editor .mm-cards { grid-template-columns: 1fr; }
   body.is-editor .mm-card { min-height: 0; padding-bottom: 14px; padding-right: 48px; }
   body.is-editor .mm-go { top: 50%; bottom: auto; transform: translateY(-50%); }
 }
 
 /* คอม: มีตัวเลือกแผนที่แบบเดิมอยู่แล้ว */
-@media (min-width: 980px) { .mm-listbtn { display: none; } }
+.mm-listbtn { display: none; }
 /* แถบคำแนะนำแสดงเฉพาะหน้าเปิดไฟล์ (ปิดถาวรได้ด้วย ✕) */
 #mapTool:not(.mm-nobin) .mm-hint { display: none; }
 @media (max-width: 979px) {
@@ -153,7 +158,11 @@ table.map th.is-live-h { background: #1f5a2a !important; color: var(--text-stron
 }
 @media (max-width: 979px) and (orientation: landscape) and (max-height: 500px) {
   body.is-editor #mapDims { display: none; }
-  body.is-editor .mt-grid-card .tbl-scroll { max-height: calc(100dvh - 112px); }
+  body.is-editor #mapPicker { min-height: 36px; height: 36px; font-size: 13px; }
+  body.is-editor .mt-grid-card .tbl-scroll { max-height: calc(100dvh - 248px); min-height: 96px; }
+  body.is-editor:has(#mtTools[data-open='true']) .mt-grid-card .tbl-scroll {
+    max-height: calc(100dvh - 38dvh - 168px); min-height: 88px;
+  }
 }
 
 /* ไฟล์ ECU ในเกจ (gauge-slots-ui.js) */

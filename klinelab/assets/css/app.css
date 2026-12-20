@@ -782,7 +782,13 @@ body.has-drawer .toast-stack, body.has-sheet .toast-stack { display: none; }
 .mt-sub { font-size: var(--text-xs); color: var(--text-faint); font-family: var(--font-mono); overflow-wrap: anywhere; }
 .mt-save { background: rgba(60, 200, 110, 0.14); color: #6fe39a; border: 1px solid rgba(60, 200, 110, 0.55); min-height: 40px; }
 .mt-save:disabled { opacity: 0.4; }
-.mt-picker { max-width: 320px; min-height: 40px; }
+.mt-picker { max-width: none; min-height: 40px; width: min(100%, 520px); flex: 1 1 240px; }
+.mt-grid-card > .card-head {
+  position: sticky; top: 0; z-index: 6;
+  background: var(--surface, var(--bg1));
+  align-items: center;
+}
+.mt-grid-card > .card-head .mt-picker { min-width: min(100%, 220px); }
 .mt-panel { margin-bottom: var(--space-3); }
 .mt-note { font-size: var(--text-xs); color: var(--text-faint); margin-top: var(--space-2); line-height: 1.5; }
 .mt-help { padding-left: 1.1em; display: grid; gap: 6px; font-size: var(--text-sm); color: var(--text-muted); }
@@ -812,7 +818,7 @@ table.map td.is-live button::after { content: ''; display: inline-block; width: 
   .mt-rail { position: static; flex-direction: row; overflow-x: auto; gap: 4px; }
   .mt-btn { min-width: 58px; flex: 0 0 auto; }
   .mt-sep { width: 1px; height: auto; margin: 4px 2px; }
-  .mt-picker { max-width: none; flex: 1 1 200px; }
+  .mt-picker { max-width: none; flex: 1 1 100%; width: 100%; }
 }
 
 .mt-grid-card table.map td button { min-width: var(--cw, 44px); width: var(--cw, 100%); font-size: var(--cf, 0.6875rem); padding: 0 1px; }

@@ -199,6 +199,29 @@ table.map td.is-sel button { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 100px
 }
 @media (max-width: 979px) and (orientation: landscape) {
   body.is-editor .mt-tools { left: calc(68px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); max-height: 50dvh; }
+  body.is-editor main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 979px) and (orientation: landscape) and (max-height: 500px) {
+  body.is-editor .mt-tools {
+    max-height: 38dvh; padding: 4px 8px; bottom: 4px;
+  }
+  body.is-editor .mt-selhead .btn { min-height: 30px; }
+  body.is-editor .mt-row .btn, body.is-editor .mt-row .input { min-height: 34px; }
+  body.is-editor main {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  body.is-editor:has(#mtTools[data-open='true']) main {
+    padding-bottom: calc(38dvh + 16px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(38dvh + 16px);
+  }
+  body.is-editor .mt-grid-card .tbl-scroll { max-height: calc(100dvh - 168px); min-height: 120px; }
+  body.is-editor:has(#mtTools[data-open='true']) .mt-grid-card .tbl-scroll {
+    max-height: calc(100dvh - 38dvh - 120px); min-height: 100px;
+  }
 }
 
 
