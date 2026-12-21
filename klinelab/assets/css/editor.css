@@ -11,7 +11,8 @@
     padding-inline: max(var(--space-8), calc((100% - 1180px) / 2)); scroll-padding-top: 12px; }
 
   /* ---------- หน้าตาราง ---------- */
-  body.is-editor .app > main { overflow: hidden; display: flex; flex-direction: column; padding: 8px 12px; }
+  body.is-editor .app > main { overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: 8px 12px; }
+  body.is-editor .mt-grid-card.mm-hide { display: none; }
   body.is-editor #view-tables.is-active { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   body.is-editor .mt { flex: 1; min-height: 0; align-items: stretch; grid-template-columns: 66px minmax(0, 1fr); gap: 8px; }
   body.is-editor .mt-rail { position: relative; top: auto; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -21,6 +22,7 @@
   body.is-editor .mt-sub { font-size: 11.5px; margin: 0; max-width: 46vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.is-editor .model-banner { flex: none; margin: 0; padding: 3px 10px; font-size: 12px; }
   body.is-editor .model-banner:not([open]) ul { display: none; }
+  body.is-editor .model-banner[open] ul { max-height: 110px; overflow-y: auto; }
   body.is-editor .mt-panel { position: fixed; top: calc(var(--header-h) + 8px); right: 10px; bottom: 10px; width: min(500px, 44vw); margin: 0; overflow: auto; z-index: 45;
     box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); animation: mtDrawer .22s cubic-bezier(.2,.8,.2,1); }
   body.is-editor .mt-panel.xl { width: min(780px, 62vw); }
@@ -28,7 +30,7 @@
   @keyframes mtDrawer { from { transform: translateX(24px); opacity: 0; } }
 
   body.is-editor .mt-grid-card { flex: 1; min-height: 0; margin: 0; padding: 8px 10px; display: grid; gap: 6px 10px;
-    grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: auto auto auto auto auto minmax(0, 1fr) auto; }
+    grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: auto auto auto auto auto minmax(220px, 1fr) auto; }
   body.is-editor .mt-grid-card > .card-head { grid-area: 1 / 1 / 2 / 4; margin: 0; padding: 0; min-height: 0; justify-content: flex-start; gap: 8px; border: 0; flex-wrap: wrap; }
   body.is-editor #mapSelBar { grid-area: 2 / 1 / 3 / 2; margin: 0; }
   body.is-editor #mapSizeBar { grid-area: 2 / 2 / 3 / 4; margin: 0; }
@@ -36,7 +38,7 @@
   body.is-editor #mtTools { grid-area: 4 / 1 / 5 / 4; margin: 0; }
   body.is-editor #mapSelHint { display: none; }
   body.is-editor #map3dBar { grid-area: 5 / 1 / 6 / 4; margin: 0; }
-  body.is-editor #mapScroll { grid-area: 6 / 1 / 7 / 4; max-height: none; min-height: 0; height: 100%; }
+  body.is-editor #mapScroll { grid-area: 6 / 1 / 7 / 4; max-height: none; min-height: min(220px, 42dvh); height: 100%; }
   body.is-editor #map3dEdit { grid-area: 7 / 1 / 8 / 4; }
   body.is-editor .ms-bar, body.is-editor .ms-sizes { gap: 4px; flex-wrap: nowrap; }
   body.is-editor .ms-btn { padding: 4px 10px; font-size: 12.5px; }
@@ -62,7 +64,7 @@
   body.is-editor .editor-sheet { display: none; }
 }
 @media (min-width: 980px) and (max-width: 1240px) {
-  body.is-editor .mt-grid-card { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto auto auto minmax(0, 1fr) auto; }
+  body.is-editor .mt-grid-card { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto auto auto minmax(220px, 1fr) auto; }
   body.is-editor .mt-grid-card > .card-head { grid-area: 1 / 1 / 2 / 3; justify-content: flex-start; }
   body.is-editor #mapSelBar { grid-area: 2 / 1 / 3 / 2; } body.is-editor #mapSizeBar { grid-area: 2 / 2 / 3 / 3; justify-self: start; }
   body.is-editor #mapZoneBar { grid-area: 3 / 1 / 4 / 3; } body.is-editor #mtTools { grid-area: 4 / 1 / 5 / 3; }
@@ -218,8 +220,8 @@ body.race-on > .app { height: 100dvh; overflow: hidden; padding-bottom: 0; }
    หัวการ์ด (โซนจูน/เดินหอบ/แถบสี) และแถบโซนใช้กับตาราง 2D — ซ่อนตอนดู 3D (กราฟบอกค่าสูงสุด/ต่ำสุดเองอยู่แล้ว)
    กด “⚙ แก้ละเอียด” → แถบแก้ค่าเต็มกลับมาเป็นแถวที่ 2 */
 @media (min-width: 980px) {
-  body.is-editor.is-3d .mt-grid-card { grid-template-rows: auto auto minmax(0, 1fr) auto; }
-  body.is-editor.is-3d.m3-more .mt-grid-card { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+  body.is-editor.is-3d .mt-grid-card { grid-template-rows: auto auto minmax(220px, 1fr) auto; }
+  body.is-editor.is-3d.m3-more .mt-grid-card { grid-template-rows: auto auto auto minmax(220px, 1fr) auto; }
   body.is-editor.is-3d .mt-grid-card > .card-head { display: flex; grid-area: 1 / 1 / 2 / -1; }
   body.is-editor.is-3d .mt-grid-card > .card-head > :not(#mapPicker) { display: none; }
   body.is-editor.is-3d #mapZoneBar { display: none; }

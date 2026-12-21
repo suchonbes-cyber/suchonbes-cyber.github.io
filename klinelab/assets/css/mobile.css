@@ -193,3 +193,25 @@ table.map th.is-live-h { background: #1f5a2a !important; color: var(--text-stron
   .gs-act { grid-column: 1 / -1; }
   .gs-act .btn { flex: 1; }
 }
+
+/* v48.1: มือถือแนวนอน (iPhone 667x375 / 844x390 / 932x430): ย่อแถบหัว/ปุ่มให้ตารางได้พื้นที่ส่วนใหญ่ของจอ */
+@media (max-width: 979px) and (orientation: landscape) and (max-height: 520px) {
+  body.is-editor main { padding: 4px 6px calc(44px + env(safe-area-inset-bottom)) calc(56px + env(safe-area-inset-left)); }
+  body.is-editor .mt-rail { width: 52px; padding: 3px 2px; }
+  body.is-editor .mt-btn { min-height: 36px; font-size: 9px; padding: 2px 1px; }
+  body.is-editor .mt-head { gap: 4px; margin-bottom: 3px; flex-wrap: nowrap; align-items: center; }
+  body.is-editor .mt-titlebox h1 { font-size: 13px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+  body.is-editor .mt-sub, body.is-editor #mapDims, body.is-editor #mapLegend, body.is-editor .ms-sizes-lbl, body.is-editor .ms-count { display: none; }
+  body.is-editor .mt-head .btn, body.is-editor .mt-head .icon-btn, body.is-editor .mm-live { min-height: 28px; height: 28px; padding: 0 7px; font-size: 11px; }
+  body.is-editor #mapModelBanner { margin: 0 0 3px !important; padding: 1px 8px; font-size: 11px; }
+  body.is-editor #mapModelBanner > summary { padding: 1px 0; min-height: 0; line-height: 18px; }
+  body.is-editor .mt-grid-card { padding: 4px 6px; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+  body.is-editor .mt-grid-card > .card-head { display: none; }
+  body.is-editor #mapSelBar, body.is-editor #mapSizeBar { margin: 0; gap: 3px; flex-wrap: nowrap; }
+  body.is-editor .ms-btn { min-height: 26px; height: 26px; padding: 0 7px; font-size: 11.5px; }
+  body.is-editor #mapZoneBar, body.is-editor #map3dBar, body.is-editor #mapScroll, body.is-editor #map3dEdit { flex: 1 0 100%; width: 100%; }
+  body.is-editor .mt-grid-card .tbl-scroll { max-height: calc(100dvh - 110px); min-height: max(180px, calc(100dvh - 148px)); }
+  body.is-editor .mt-grid-card table.map:not([data-size='l']) td button { height: 24px; font-size: 11px; }
+  body.is-editor #mtTools[data-open='false'] { padding: 3px 8px; min-height: 32px; }
+  body.is-editor #mtTools[data-open='false'] .mt-selhead { min-height: 26px; }
+}
