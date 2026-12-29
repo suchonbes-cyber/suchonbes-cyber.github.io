@@ -1,6 +1,7 @@
 /* เบส Garage · KLINELAB — ออโต้ปรับน้ำมัน Closed-Loop (O2 Trim) + แฟลชปลอดภัย
  * อ้างอิงแกนตารางน้ำมันหลัก K73-T32 จริง (29 RPM × 25 TPS ที่ 0x0010 / 0x004A)
- * โหมด 1: 0x007C | โหมด 2: 0x2680 | เช็คซัม: byte 0x0000 (sum8 == 0x00)
+ * โหมด 1: น้ำมันหลัก 0x007C + ชดเชย 0x0626 | โหมด 2: น้ำมันหลัก 0x2680 + ชดเชย 0x5700
+ * เขียนค่า 16-bit LE ชุดเดียวกันลงทั้งคู่ของโหมดที่เลือก | เช็คซัม: byte 0x0000 (sum8 == 0x00)
  * กฎความปลอดภัย:
  *  - เก็บเฉพาะ Closed-Loop: EOT >= 65°C, TPS 1..45%, RPM 1200..7500, |dTPS| <= 3%, O2 trim 0.75..1.25
  *  - ปรับเฉพาะช่องที่มีตัวอย่าง >= 15, ถ่วงน้ำหนัก 60% (0.60), ล็อกเพดานสูงสุด ±10.0% ต่อรอบ
@@ -12,7 +13,9 @@ export const O2_AT_ROWS = 29;
 export const O2_AT_COLS = 25;
 export const O2_AT_ROM_SIZE = 65536;
 export const O2_AT_ADDR_MODE1 = 0x007c;
+export const O2_AT_ADDR_COMP1 = 0x0626;
 export const O2_AT_ADDR_MODE2 = 0x2680;
+export const O2_AT_ADDR_COMP2 = 0x5700;
 
 export const O2_AT_LIMITS = Object.freeze({
   minEotC: 65,
@@ -190,12 +193,26 @@ export class O2AutoTuneEngine {
   }
 }
 
+function readLe16(rom, off) {
+  return rom[off] | (rom[off + 1] << 8);
+}
+
+function writeLe16(rom, off, val) {
+  rom[off] = val & 0xff;
+  rom[off + 1] = (val >> 8) & 0xff;
+}
+
+export function applyToRom(srcRom, engine, opts = {}) {
+  return applyO2TrimToRom(srcRom, engine, opts);
+}
+
 export function applyO2TrimToRom(srcRom, engine, { targetMode2 = false } = {}) {
   if (!(srcRom instanceof Uint8Array) || srcRom.length !== O2_AT_ROM_SIZE) {
     throw new Error('ต้องโหลดไฟล์ ROM K73-T32 ขนาด 64KB (65,536 ไบต์) ก่อน');
   }
   const rom = srcRom.slice();
   const base = targetMode2 ? O2_AT_ADDR_MODE2 : O2_AT_ADDR_MODE1;
+  const pairBase = targetMode2 ? O2_AT_ADDR_COMP2 : O2_AT_ADDR_COMP1;
   const cells = engine.getPreviewCells();
   let modified = 0;
   let maxPosPct = 0;
@@ -203,14 +220,17 @@ export function applyO2TrimToRom(srcRom, engine, { targetMode2 = false } = {}) {
 
   for (const cell of cells) {
     if (isWotCol(cell.col)) continue;
-    const off = base + (cell.row * O2_AT_COLS + cell.col) * 2;
-    const oldVal = rom[off] | (rom[off + 1] << 8);
+    const idx = (cell.row * O2_AT_COLS + cell.col) * 2;
+    const mainOff = base + idx;
+    const pairOff = pairBase + idx;
+    const oldVal = readLe16(rom, mainOff);
     if (oldVal === 0) continue;
     const mult = 1 + cell.applyPct / 100;
     const newVal = Math.max(1, Math.min(65535, Math.round(oldVal * mult)));
-    if (newVal !== oldVal) {
-      rom[off] = newVal & 0xff;
-      rom[off + 1] = (newVal >> 8) & 0xff;
+    const pairOld = readLe16(rom, pairOff);
+    if (newVal !== oldVal || pairOld !== newVal) {
+      writeLe16(rom, mainOff, newVal);
+      writeLe16(rom, pairOff, newVal);
       modified++;
     }
     if (cell.applyPct > maxPosPct) maxPosPct = cell.applyPct;
@@ -229,6 +249,7 @@ export function applyO2TrimToRom(srcRom, engine, { targetMode2 = false } = {}) {
   return {
     rom,
     targetOffset: base,
+    pairOffset: pairBase,
     cellsEligible: cells.length,
     cellsModified: modified,
     wotCellsSkipped: O2_AT_ROWS * 4,
@@ -336,7 +357,7 @@ export function initO2AutoTuneUi(ctx) {
       ctx.onRomPatched?.(res);
       if (elMsg) {
         elMsg.textContent =
-          `ปรับตาราง ${targetMode2 ? 'Mode 2 (0x2680)' : 'Mode 1 (0x007C)'} แล้ว ${res.cellsModified}/${res.cellsEligible} ช่อง (WOT >45% ล็อกไว้ ${res.wotCellsSkipped} ช่อง) · byte 0x0000 = 0x${res.checksumByte.toString(16).toUpperCase().padStart(2, '0')} · sum8 = 0x00 ✓`;
+          `ปรับตารางคู่ ${targetMode2 ? 'Mode 2 (0x2680 + 0x5700)' : 'Mode 1 (0x007C + 0x0626)'} แล้ว ${res.cellsModified}/${res.cellsEligible} ช่อง (WOT >45% ล็อกไว้ ${res.wotCellsSkipped} ช่อง) · byte 0x0000 = 0x${res.checksumByte.toString(16).toUpperCase().padStart(2, '0')} · sum8 = 0x00 ✓`;
       }
       toast('ปรับตารางน้ำมัน Closed-Loop และคำนวณเช็คซัม 0x00 เรียบร้อย', 'ok');
       render();
