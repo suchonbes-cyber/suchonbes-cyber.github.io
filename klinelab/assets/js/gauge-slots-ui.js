@@ -1,2 +1,392 @@
 /*! © 2026 เบส Garage — สงวนลิขสิทธิ์ ห้ามคัดลอก ดัดแปลง หรือนำไปใช้โดยไม่ได้รับอนุญาต */
-const P=d;(function(q,u){const O=d,v=q();while(!![]){try{const w=-parseInt(O(0x143))/0x1*(-parseInt(O(0x126))/0x2)+parseInt(O(0x157))/0x3*(-parseInt(O(0x17e))/0x4)+-parseInt(O(0x16f))/0x5+-parseInt(O(0x12e))/0x6+-parseInt(O(0x16c))/0x7*(-parseInt(O(0x10f))/0x8)+-parseInt(O(0xee))/0x9+parseInt(O(0x11b))/0xa*(parseInt(O(0x10c))/0xb);if(w===u)break;else v['push'](v['shift']());}catch(x){v['push'](v['shift']());}}}(b,0xbc099));import{gaugeListSlots as f,gaugeStoreSlot as g,gaugeDeleteSlot as h,slotNameBytes as j,SLOT_COUNT as k,SLOT_NAME_MAX as m}from'./gauge-flash.js';import{isK73Half as p}from'./k73extend.js';export const LOCKED_MSG=P(0x123);const l={'ok':P(0xf7),'empty':'ว่าง','size':'ขนาดไม่ใช่\x2064\x20KB','sum8':P(0x151),'noblocks':P(0x15b),'blockframe':P(0x156),'io':'อ่าน/เขียน\x20SD\x20ไม่ได้','nosd':P(0x154),'badslot':P(0x185),'crc':'CRC\x20ไม่ตรง'};export const reasonTh=q=>l[q]||String(q??'');const c=q=>String(q??'')['replace'](/[&<>"']/g,u=>({'&':'&amp;','<':P(0xfa),'>':P(0x168),'\x22':P(0x181),'\x27':P(0x147)}[u])),i=q=>(q>>>0x0)[P(0x183)](0x10)['toUpperCase']()[P(0x108)](0x8,'0');export function fmtThai(q){const Q=P;if(!q)return'—';const u=new Date(0x3e8*(q+0x6270)),v=w=>String(w)[Q(0x108)](0x2,'0');return u[Q(0x165)]()+'-'+v(u[Q(0x16b)]()+0x1)+'-'+v(u['getUTCDate']())+'\x20'+v(u[Q(0x14d)]())+':'+v(u[Q(0x120)]());}export const fitName=q=>new TextDecoder()[P(0x18b)](j(q));export function defaultName(q){const R=P;return fitName(String(q||'klinelab')[R(0x132)](/\.(bin|rom)$/i,''));}function d(a,c){a=a-0xee;const e=b();let f=e[a];if(d['fyqsmF']===undefined){var g=function(l){const m='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let n='',o='';for(let p=0x0,q,r,s=0x0;r=l['charAt'](s++);~r&&(q=p%0x4?q*0x40+r:r,p++%0x4)?n+=String['fromCharCode'](0xff&q>>(-0x2*p&0x6)):0x0){r=m['indexOf'](r);}for(let t=0x0,u=n['length'];t<u;t++){o+='%'+('00'+n['charCodeAt'](t)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(o);};d['wYzkUx']=g,d['iDxysC']={},d['fyqsmF']=!![];}const h=e[0x0],i=a+h,j=d['iDxysC'][i];return!j?(f=d['wYzkUx'](f),d['iDxysC'][i]=f):f=j,f;}function b(){const ac=['yNvZEq','z2v0rMLSzq','4lIQ4lMi4lIh4lMe4lIF4lIL4lMm4lMe4lIB4lMa4lIb4lMh4lIA4lMd4lIz4lIk4lMi4lIT4lIhia','phnWyw4Gy2XHC3m9iMjHzgDLigjHzgDLlwvYCIi+','cUkAOo+4JYdGUiRGUyJGUk3GUiFGUjNGUlxGUyNGUkhGUlxGUytGUj/GUkxGUyWGiG','BMfTzvrVDwnOzwq','ywn0AxzLrwXLBwvUDa','4lMa4lIb4lIi4lIb4lIZ4lIL4lIX4lIh4lMb4lIF4lIL4lIkl+c4REc4SEc4M+c5Goc4Loc4LEc4REc4OUc4UEc5IcdIGjqG4lIJ4lIT4lMd4lIR4lMj4lMa4lIQ4lIJ4lMh4lIi4lIb4lMi4lIT4lIz','4lIN4lMi4lIY4lIh','i2DZu2XVDhm','Aw5WDxq','zxjY','ndeZnJe3nwLHyuL0ra','C3rHz2u','4lIL4lIA4lMe4lIF4lIL4lMm4lMd4lIz4lIk4lMi4lIT4lIhia','DhjPBq','Aw5Uzxjive1m','4lMa4lIb4lMh4lIA4lMd4lIz4lIk4lMi4lIT4lIhia','ywrKrxzLBNrmAxn0zw5LCG','ioc4GUc4REc4H+c5Goc4GEc4Id8k4lIk4lI34lMi4lIToIa','zMLSzuLUzM8','4lIv4lIJ4lIN4lIi4lIC4lMi4lIY4lIz','y2HHBMDL','Dgv4DenVBNrLBNq','jMX0oW','DgHLBG','zgLZywjSzwq','pgj1DhrVBIbJBgfZCZ0IyNrUigj0BI1ZBsiGzgf0ys1NCZ0Izg93BMXVywqIigrHDgeTC2XVDd0I','imk3ioc4O+c4P+c4Osa','y29UzMLYBq','CgLJAW','y3jJ','i2DZrMLSzq','i2DZtgfZDa','C3rVCMu','BMfTzq','phnWyw4Gy2XHC3m9iMjHzgDLigjHzgDLlw9RiJ7GUjxGUkpGUkFGUiJGUjZGUyJGUllGUjK8l3nWyw4+','DgfYz2v0','CgfKu3rHCNq','cUc5Hoc4N+c4PEc5JdOG','ioc5GEc4PEc5IEc4PW','zMLSzxm','mJaYodCZodHOwvzLyM0','Bw9KzwW','zxjYB3i','ntzLueXsDey','4lIQ4lMi4lIh4lMe4lIF4lIL4lMm4lIi4lIY4lIb4lMb4lIT4lIB4lIH4lIY4lMa4lIb4lMh4lIA4lMe4lIu4lMj','C3r5Bgu','4lMd4lIQ4lMi4lIb4lIY4lIJ4lMm4lIuifneicHgqvqZmIKG4lMb4lIL4lMj4lIN4lIJ4lI14lIQ4lIv4lIY4lIJ4lMm4lIx4lMa4lIb4lIi','BM9Zza','zgf0yxnLDa','CxvLCNLtzwXLy3rVCKfSBa','yxbP','Dg9HC3q','4lIE4lIJ4lMj4lIT4lIHimk3ioc5Goc4N+c4Toc4O+c5Joc4OEc5GEc4P+c4O+c5Joc5Goc4GEc4Ica','i2DZu3rHz2u','BgLZDa','mtbrtvLPCe0','y2vSBhm','yMXVy2TZ','pc9IDxr0B24+pgj1DhrVBIbJBgfZCZ0IyNrUigj0BI1ZBsbIDg4Tz2HVC3qIigrHDgeTz3m9iMrLBgv0zsiGzgf0ys1ZBg90psi','DMfSDwu','z2v0vvrdtwLUDxrLCW','i2DZugn0','B25eB3DUBg9HzfnSB3q','4lMe4lIF4lIL4lMmievdvsdGUypGUjNGUydGUihGUiGG4lMa4lIB4lI04lIu4lMa4lIj4lIE4lIY4lIW4lMd4lIz4lMa4lIe4lIJ4lI34lMi4lIT4lIhicHSB2nHBgHVC3qPiokaLcdGUydGUkFGUyFGUjRGUiJGUkpGUltGUiFGUkxGUyFGUk3GUihGUytGUkFGUyK','CMvJzwL2zwq','ioc4IUc5Ioc4REc4H+c4L+c4TEc5Ioc5GEc4GEc5Iq','mta2mdzUv214zve','zw5JB2rL','i2DZu291CMnL','AgLKzgvU','ChjLC2vUDa','zMLSzq','zM9YrwfJAa','zMLUza','nJK1mduYuNPwvu12','Dgv4Da','B25dAgfUz2u','4Ocuioc4P+c5Ioc4SUc4HYdIGjq','CMvWBgfJzq','Cgn0','pgrPDIbJBgfZCZ0Iz3mTC2XVDciGzgf0ys1ZBg90psi','C2XVDhm','BgvUz3rO','4lIQ4lMi4lIh4lMe4lIF4lIL4lMm4lMe4lIB4lIx4lI14lMi4lMa4lIb4lIiia','4lII4lIX4lIh4lMe4lIH4lMi4lIH4lI14lMe4lIF4lIL4lMmicJGUydGUjVGUltGUjtGUytGUj/GUkxGUyZGUypGUjNGUkVGUjNGUyNGUllGUjxGUllGUkpGUllGUiCG4lIR4lIJ4lI34lIT4lIb4lIuiclGUydGUkxGUlFGUk3GUihGUytGUj/GUkxGUyWGlMjPBIiP','phnWyw4Gy2XHC3m9iMjHzgDLiJ4','CMvHC29U','y2f0y2G','C2v0tMfTzq','ywXSB3DLza','pc9KAxy+pc9KAxy+','igrPC2fIBgvK','B25SB2fK','icGI','pJXKAxyGy2XHC3m9iMDZlw51Bsi+','mtiXqMnfBw1o','4lMa4lIb4lIi4lMa4lIb4lMh4lIA4lMe4lIF4lIL4lMm4lIL4lIhifneioc5GEc4PEc5IEc4PW','ChvZAa','BMfTzuzVCG','jImZotS','y2XVC2vZDa','w2rHDgeTChvIBgLJlw9UBhLD','pUc4Loc4SUc4P+c4MEc5Joc5GUc4Q+c4PEc4LdWVyNv0Dg9UpG','CM91BMq','D2LKDgG','z2v0vvrdsg91CNm','4lIQ4lMi4lIh4lMe4lIF4lIL4lMm4lMe4lIB4lIx4lI14lMi4lMa4lIb4lIi4OcM','4lIT4lMi4lIY4lIz4lIJ4lIY4lII4lIb4lIY4lIJ4lIk4lMi4lIT4lIh4OcM','BwvZC2fNzq','4lIC4lIL4lIJ4lIN4lIHidGG4lIA4lI04lIv4lMe4lIH4lMi4lMa4lIB4lMh4lIzidaW','i2DZu3rHDhvZ','y2XPy2S','4lMe4lIH4lMi4lIH4lI14lIb4lIY4lIJ4lMm4lIuifne','4lIv4lMi4lIT4lMe4lIF4lIL4lMmidmYieTciokgKIa2ncblqIdGUytGUkhGUyJGUkRGUlpGUydGUkpGUyFGUiG','4lIA4lIL4lMh4lIT4lIb4lMa4lIc4lI14lII4lIz4lMe4lIH4lMi4lIC4lMi4lIY4lIz','mJuXmJeXtgfYvNjH','pUc4QUc5Ioc4H+c5Hoc4N+c4PEc5Joc4PEc4H+c4IUc5Ioc4REc4HYa','y29UBMvJDgvK','4lMe4lIH4lMi4lIQ4lIZ4lMa4lIJ4lMh4lIioIa','4lMe4lIH4lMi4lIH4lI14lIc4lMj4lIT4lIH4lI54lILicHgrIdGUjFGUlhGUyNGUiFGUytGUj/GUkxGUyWP','DMfSAwq','imk3ia','BM93','CMvTB3zL','yNv0Dg9Uw2rHDgeTz3nD','igrHDgeTChjLC2vUDd0Imsi','pc9ZCgfUpG','zxH0zw5KmZi','zMXVB3i','z2v0vvrdrNvSBfLLyxi','pc9KAxy+pgrPDIbJBgfZCZ0Iz3mTBwfPBIi+pgrPDIbJBgfZCZ0Iz3mTBMfTzsi+','zNvUy3rPB24','jMD0oW','cUc5Goc4GEc5H+c4MUc4PEc4H+c4GEc4SUc4O+c5Joc4LcbtrcdGUydGUjFGUyJGUllGUjNGUlhGUyNGUjKG4lII4lIX4lIh4lMe4lIH4lMi4lMa4lIc4lI14lII4lIz4lIL4lIhievdvq','4lIb4lIZ4lIL4lIX4lIh4lIx4lIZ4lIh4lIY4lIz4lIT4lII4lI54lMi','z2v0vvrdtw9UDgG','mZi1ota2DvP1ALLW','imk3ioc5GEc4GEc5IsbJAgvJA3n1Bsa','4lIT4lMi4lIY4lIz4lIJ4lIY4lII4lIb4lIY4lIJ4lMb4lIL4lMj4lIN','mtq2otCWnxzmAhHeyW','Dg9Uzq','BgfZDa','zgvS','yNvZEuvSC2v3AgvYzq','imk3idy0ieTc','BMvLzhnfEhrLBMq','ioc4REc4REc4GEc4Ioc4SUc4GEc4GEc4SUc4O+c5Joc4LcbtrcdGUilGUk3GUiFGUydGUihGUiG/cKvdvsdGUytGUkhGUyJGUjBGUlNGUihGUyhGUjxGUla','C3rHDhvZ','imk3idmYieTcicHlnZmTvdmYioc4Hoc4O+c4TUc5Ioc4H+c4PEc5Ioc4SUc4HYdIGjqG4lIi4lIW4lIv4lMi4lIT4lMa4lIB4lMh4lIzidy0ieTcioc4Loc5IEc4P+c4OUc5Hoc4N+c4PEc5JcbpuKKG4lIT4lIX4lIv4lMc4lIz4lIH4lIX4lIv4lI04lIb4lMi4lIT4lIz4lIQ4lMi4lIh4lIL4lIh4lIk4lMi4lIT4lIhkq','ioc5GEc4PEc5IEc4PYdcTYbduKmZmIa','AM9PBG','C2XVDa','ioc4MUc4PEc5H+c4REc4GsdIGjqG4lMb4lIF4lIL4lIk4lIi4lIY4lIb4lIR4lIz4lMj4lIY4lIi4lIT4lMa4lIb4lIiicHfq1uGrKLmrvmPioc4MUc4MEc4GEc4PEc5Ioc4REc4H+c4QUc4S+c4O+c4REc4H+c5Goc4L+c5Ioc4SUc4MEc4SEc5IEc4Mq','CMvMCMvZAa','ntzeCLfgrMC','yMLU','i2DZtMfTzq','jNf1B3q7','q1jdia','Dg9tDhjPBMC','zML4zwrdAgvJA3n1Bq','4lIk4lMi4lIT4lIh4lMe4lIH4lMi4lIw4lI54lIb4lIv4lMj4lIT4lIh','CMvZDwX0','CMvHzefZqxjYyxLcDwzMzxi','w2rHDgeTBg9JywWTB25SEv0','i2DZugLJAW','4lIT4lMi4lIY4lIz4lIJ4lIY4lII4lIb4lIY4lIJ4lIk4lMi4lIT4lIh4lMb4lIL4lMj4lIN','zgvJB2rL'];b=function(){return ac;};return b();}export const nameTooLong=q=>new TextEncoder()[P(0x127)](String(q||''))['length']>m;export function createSlotsController(q){const S=P,v={'list':f,'store':g,'del':h,...q[S(0x116)]||{}},w={'slots':null,'busy':!0x1,'stage':'—','pct':0x0,'last':'—','tone':'','name':'','nameTouched':!0x1,'error':''},x=()=>q[S(0x130)]?.(w),y=()=>q[S(0x13d)]()?z():LOCKED_MSG,z=()=>q[S(0x159)]()&&q['ch']()?w['busy']?S(0x16a):q[S(0x173)]?.()?S(0x193):null:'ยังไม่ได้เชื่อมเกจ\x20BLE\x20(กด\x20\x22เชื่อมเกจ\x20BLE\x22)',A=async(C,D)=>{const T=S;w[T(0x18c)]=!0x0,w['stage']=C,w['pct']=0x0,w[T(0x10e)]='',x();try{return await D();}catch(E){throw w['error']=E['message'],w['last']=T(0x15a)+E[T(0x150)],w[T(0x170)]=T(0x197),w['stage']='ยังไม่ได้เขียนอะไรลง\x20ECU',E;}finally{w[T(0x18c)]=!0x1,x();}},B={'model':w,'status':()=>z(),'writeStatus':()=>y(),'fileInfo'(){const U=S,C=q[U(0x18d)]();return C&&C[U(0x17f)]?0x8000===C[U(0x17f)][U(0x136)]&&p(C[U(0x17f)])&&U(0x167)==typeof q['extend32']?{'ok':!0x0,'needsExtend':!0x0,'text':C[U(0x105)]+U(0x178)+(C[U(0x11c)]?U(0xfe)+C['cells']+'\x20ช่องที่แก้':''),'file':C}:0x10000!==C[U(0x17f)][U(0x136)]?{'ok':!0x1,'text':C[U(0x105)]+U(0x15d)+C[U(0x17f)][U(0x136)]+'\x20ไบต์\x20—\x20ต้องเป็น\x2065536\x20ไบต์\x20(64\x20KB)\x20พอดี'}:{'ok':!0x0,'text':C[U(0x105)]+U(0x174)+(C[U(0x11c)]?U(0xfe)+C[U(0x11c)]+U(0x125):'')+(C['fixedChecksum']?U(0x16d)+C[U(0x184)]:''),'file':C}:{'ok':!0x1,'text':U(0x138)};},'setName'(C){const V=S;w[V(0x105)]=String(C??''),w[V(0x191)]=!0x0,x();},'nameFor':C=>w[S(0x191)]&&w[S(0x105)][S(0xf1)]()?fitName(w[S(0x105)]['trim']()):defaultName(C?.[S(0x105)]),async 'refresh'(){const W=S,C=z();return C?(w[W(0x171)]=C,w[W(0x170)]='err',x(),null):A(W(0x14f),async()=>(w[W(0x135)]=await v[W(0x11a)](q['ch']()),w[W(0xef)]=W(0x16e),w[W(0x171)]=W(0x18a),w[W(0x170)]='',w[W(0x135)]));},async 'store'(C){const X=S,D=y();if(D)return w[X(0x171)]=D,w[X(0x170)]='err',x(),!0x1;const E=B[X(0xf6)]();if(!E['ok'])return w[X(0x171)]=E[X(0x12f)],w[X(0x170)]='err',x(),!0x1;let F=E[X(0x12b)],G=E[X(0x12f)];if(E[X(0x175)])try{if(F=await q[X(0x163)](E[X(0x12b)]),!F?.['bin']||0x10000!==F[X(0x17f)][X(0x136)])throw new Error(X(0x155));G=F['name']+X(0x174)+(F[X(0x11c)]?X(0xfe)+F[X(0x11c)]+X(0x125):'')+(F[X(0x184)]?X(0x15d)+F[X(0x184)]:'');}catch(K){return w[X(0x10e)]=K[X(0x150)],w[X(0x171)]=K[X(0x150)],w[X(0x170)]=X(0x197),x(),!0x1;}const H=B[X(0x146)](F),I=w['slots']?.[X(0x12d)](L=>L[X(0x17b)]===C),J=X(0x18e)+C+X(0xf5)+H+X(0x109)+G+(I?.['present']?X(0x190)+I['name']+'\x22\x20อยู่\x20—\x20จะถูกแทนที่':'')+X(0x169);return!!q[X(0xff)](J)&&A(X(0x14e),async()=>{const Y=X,L=await v[Y(0x104)](q['ch'](),F[Y(0x17f)],C,H,{'unix':Math[Y(0x164)]((q['now']?.()??Date[Y(0x15e)]())/0x3e8),'onUpload':(M,N)=>{const Z=Y;w[Z(0x133)]=Math[Z(0x14b)](M/N*0x64),w[Z(0xef)]=Z(0x137)+w[Z(0x133)]+'%',x();}});w[Y(0x133)]=0x64,w[Y(0xef)]=Y(0x144),w[Y(0x171)]=Y(0xf3)+C+Y(0x179)+i(L['crc'])+Y(0x15d)+L['blocks']+Y(0x17c),w[Y(0x170)]='ok';try{w['slots']=await v[Y(0x11a)](q['ch']());}catch{}return!0x0;});},async 'remove'(C){const a0=S,D=y();if(D)return w[a0(0x171)]=D,w[a0(0x170)]=a0(0x197),x(),!0x1;const E=w[a0(0x135)]?.[a0(0x12d)](F=>F[a0(0x17b)]===C);return!!q[a0(0xff)](a0(0xf0)+C+(E?.[a0(0x12a)]?a0(0x141)+E[a0(0x105)]+'\x22)':'')+a0(0x176))&&A('ลบช่อง\x20'+C+'…',async()=>{const a1=a0;await v[a1(0x172)](q['ch'](),C),w['stage']='ลบแล้ว',w[a1(0x171)]='ลบช่อง\x20'+C+a1(0x10a),w[a1(0x170)]='ok';try{w[a1(0x135)]=await v[a1(0x11a)](q['ch']());}catch{}return!0x0;});}};return B;}export function renderSlotsHtml(q,{disabled:u=!0x1,canStore:v=!0x1,canWrite:w=!0x0}={}){const a2=P;if(!q)return'<div\x20class=\x22gs-empty\x22>กด\x20\x22อ่านรายการช่อง\x22\x20เพื่อดูไฟล์ในเกจ</div>';const x=[];for(let y=0x1;y<=k;y++){const z=q['find'](D=>D[a2(0x17b)]===y)||{'slot':y,'present':!0x1,'reason':'empty'},A=a2(0x113)===z[a2(0x13a)],B=z[a2(0x12a)]?z[a2(0x15c)]?a2(0x106):a2(0x18f)+c(reasonTh(z['reason']))+a2(0x162):a2(0x139)+(A?a2(0x154):a2(0x194))+a2(0x162),C=z[a2(0x12a)]?a2(0x182)+i(z[a2(0x101)])+a2(0x15d)+z[a2(0x11d)]+'\x20บล็อก\x20·\x20'+fmtThai(z[a2(0x124)]):A?a2(0x112):a2(0x110);x[a2(0x145)](a2(0x134)+y+'\x22'+(z[a2(0x12a)]?a2(0x161):'')+a2(0x142)+y+a2(0x166)+(z[a2(0x12a)]?c(z[a2(0x105)]||a2(0x17b)+y):a2(0x131))+'\x20'+B+'</div><div\x20class=\x22gs-info\x20mono\x22>'+c(C)+'</div></div><div\x20class=\x22gs-act\x22>'+(z['present']?a2(0xfd)+y+'\x22'+(u?'\x20disabled':'')+a2(0x14a):'')+(w?'<button\x20class=\x22btn\x20btn-sm\x20btn-primary\x22\x20data-gs=\x22store\x22\x20data-slot=\x22'+y+'\x22'+(u||!v||A?'\x20disabled':'')+a2(0x158)+y+a2(0x11e)+y+'\x22'+(u||!z[a2(0x12a)]?a2(0x13f):'')+'>ลบ</button>':'')+a2(0x13e));}return x[a2(0x17a)]('');}export function initGaugeSlotsUi(q){const a3=P,{$:u}=q,v=u('#gsCard');if(!v)return null;let w=null,x=null;const y=createSlotsController({...q,'getFile':()=>a3(0x100)===u(a3(0x128))?.['value']?w:q['openedFile'](),'onChange':()=>z()});function z(){const a4=a3;v[a4(0x129)]=!0x1;const A=!!q[a4(0x13d)]();v[a4(0x115)](a4(0x188))[a4(0x12c)](I=>{const a5=a4;I[a5(0x129)]=!A;}),v['querySelectorAll'](a4(0x149))[a4(0x12c)](I=>{const a6=a4;I[a6(0x129)]=A;});const B=y[a4(0x10d)],C=y[a4(0x177)](),D=y['fileInfo']();u(a4(0x152))[a4(0xf9)]=C&&a4(0x16a)!==C?C:a4(0x118)+(q['info']()?.['fw']||'?'),u('#gsFileInfo')[a4(0xf9)]=D['text'];const E=u(a4(0x180));var F;E&&document[a4(0x192)]!==E&&(E[a4(0x11f)]=D['ok']?y[a4(0x146)](D['file']):B[a4(0x105)]),u('#gsNameWarn')[a4(0x129)]=(F=E?.[a4(0x11f)],!(new TextEncoder()[a4(0x127)](String(F||''))[a4(0x136)]>m)),u(a4(0x119))[a4(0xf9)]=B['stage'],u(a4(0x121))[a4(0xf9)]=B['pct']+'%',u('#gsBar')[a4(0x111)][a4(0x14c)]=B['pct']+'%';const G=u(a4(0x103));G['textContent']=B[a4(0x171)],G[a4(0x114)][a4(0x170)]=B['tone'],u('#gsRefresh')[a4(0xfc)]=!!C;const H=renderSlotsHtml(B[a4(0x135)],{'disabled':!!C,'canStore':D['ok']&&A,'canWrite':A});H!==x&&(x=H,u(a4(0x195))[a4(0xf2)]=H);}return u('#gsRefresh')?.['addEventListener'](a3(0x153),()=>y[a3(0x17d)]()[a3(0x13b)](A=>q[a3(0x117)](A[a3(0x150)],a3(0x197)))),u('#gsName')?.[a3(0xf4)](a3(0x196),A=>{const a7=a3;y[a7(0x13c)](A[a7(0x107)]['value']);}),u(a3(0x128))?.['addEventListener']('change',()=>z()),u(a3(0x189))?.[a3(0xf4)](a3(0x153),()=>u(a3(0x102))[a3(0x153)]()),u(a3(0x102))?.[a3(0xf4)](a3(0xf8),A=>{const a8=a3,B=A[a8(0x107)][a8(0x10b)][0x0];if(A['target'][a8(0x11f)]='',!B)return;const C=new FileReader();C[a8(0x140)]=()=>{const a9=a8;w={'bin':new Uint8Array(C[a9(0x186)]),'name':B[a9(0x105)]},u('#gsSource')[a9(0x11f)]=a9(0x100),y[a9(0x10d)]['nameTouched']=!0x1,z();},C[a8(0x187)](B);}),u(a3(0x195))?.['addEventListener'](a3(0x153),A=>{const aa=a3,B=A[aa(0x107)][aa(0x148)]?.(aa(0x160));if(!B||B[aa(0xfc)])return;const C=Number(B[aa(0x114)]['slot']);'download'===B[aa(0x114)]['gs']||q[aa(0x13d)]()?'download'!==B[aa(0x114)]['gs']?(aa(0x104)===B['dataset']['gs']?y[aa(0x104)](C):y[aa(0x15f)](C))[aa(0xfb)](D=>{const ab=aa;D&&q[ab(0x117)](y[ab(0x10d)][ab(0x171)],'ok');})[aa(0x13b)](D=>q[aa(0x117)](D['message'],aa(0x197))):q[aa(0x122)]?.(C,y[aa(0x10d)][aa(0x135)]?.[aa(0x12d)](D=>D[aa(0x17b)]===C)):q[aa(0x117)](LOCKED_MSG,aa(0x197));}),setInterval(z,0x3e8),z(),y;}
+import {
+  gaugeListSlots,
+  gaugeStoreSlot,
+  gaugeDeleteSlot,
+  slotNameBytes,
+  SLOT_COUNT,
+  SLOT_NAME_MAX,
+} from './gauge-flash.js';
+import { isK73Half } from './k73extend.js';
+import { imageChecksumOk, sum8 } from './k73.js';
+
+export const LOCKED_MSG = 'จัดการไฟล์ในการ์ด SD ของเกจยังไม่พร้อม';
+
+const REASONS = {
+  ok: 'ตรวจผ่าน',
+  empty: 'ว่าง',
+  size: 'ขนาดไม่ใช่ 64 KB',
+  sum8: 'ผลรวม 8 บิตไม่เป็น 00',
+  noblocks: 'ไม่มีข้อมูล (FF ทั้งไฟล์)',
+  blockframe: 'บล็อกเขียนไม่ผ่าน',
+  io: 'อ่าน/เขียน SD ไม่ได้',
+  nosd: 'ไม่มีการ์ด SD',
+  badslot: 'ช่องไม่ถูกต้อง',
+  crc: 'CRC ไม่ตรง',
+};
+
+export const reasonTh = (q) => REASONS[q] || String(q ?? '');
+
+const esc = (q) => String(q ?? '').replace(/[&<>"']/g, (ch) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+}[ch]));
+
+const hex32 = (q) => (q >>> 0).toString(16).toUpperCase().padStart(8, '0');
+
+export function fmtThai(q) {
+  if (!q) return '—';
+  const d = new Date(1000 * (q + 0x6270));
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+}
+
+export const fitName = (q) => new TextDecoder().decode(slotNameBytes(q));
+
+export function defaultName(q) {
+  return fitName(String(q || 'klinelab').replace(/\.(bin|rom)$/i, ''));
+}
+
+export const nameTooLong = (q) => new TextEncoder().encode(String(q || '')).length > SLOT_NAME_MAX;
+
+function checksumNote(bin) {
+  if (!bin || bin.length !== 0x10000) return '';
+  if (imageChecksumOk(bin)) return ' · checksum sum8 = 00';
+  return ` · sum8 = ${sum8(bin).toString(16).toUpperCase().padStart(2, '0')} — จะแก้ไบต์ 0x0000 ให้อัตโนมัติก่อนส่ง`;
+}
+
+export function createSlotsController(q) {
+  const api = {
+    list: gaugeListSlots,
+    store: gaugeStoreSlot,
+    del: gaugeDeleteSlot,
+    ...(q.api || {}),
+  };
+  const model = {
+    slots: null,
+    busy: false,
+    stage: '—',
+    pct: 0,
+    last: '—',
+    tone: '',
+    name: '',
+    nameTouched: false,
+    error: '',
+  };
+  const notify = () => q.onChange?.(model);
+  const manageAllowed = () => (typeof q.allowed === 'function' ? !!q.allowed() : true);
+  const writeStatus = () => (manageAllowed() ? status() : LOCKED_MSG);
+  const status = () => {
+    if (!(q.connected() && q.ch())) return 'ยังไม่ได้เชื่อมเกจ BLE (กด "เชื่อมเกจ BLE")';
+    if (model.busy) return 'กำลังทำงานอยู่';
+    if (q.busyElsewhere?.()) return 'เกจกำลังแฟลช/อัปเดตอยู่ — รอให้เสร็จก่อน';
+    return null;
+  };
+
+  const run = async (stage, work) => {
+    model.busy = true;
+    model.stage = stage;
+    model.pct = 0;
+    model.error = '';
+    notify();
+    try {
+      return await work();
+    } catch (err) {
+      model.error = err.message;
+      model.last = 'ไม่สำเร็จ: ' + err.message;
+      model.tone = 'err';
+      model.stage = 'ยังไม่ได้เขียนอะไรลง ECU';
+      throw err;
+    } finally {
+      model.busy = false;
+      notify();
+    }
+  };
+
+  const controller = {
+    model,
+    status,
+    writeStatus,
+    fileInfo() {
+      const file = q.getFile();
+      if (file && file.bin) {
+        if (file.bin.length === 0x8000 && isK73Half(file.bin) && typeof q.extend32 === 'function') {
+          return {
+            ok: true,
+            needsExtend: true,
+            text: file.name + ' · 32 KB (K73-T32 ครึ่งล่าง — จะต่อเป็น 64 KB ด้วยไฟล์ ORI อัตโนมัติก่อนส่งลงช่อง)'
+              + (file.cells ? ' · รวม ' + file.cells + ' ช่องที่แก้' : ''),
+            file,
+          };
+        }
+        if (file.bin.length !== 0x10000) {
+          return {
+            ok: false,
+            text: file.name + ' · ' + file.bin.length + ' ไบต์ — ต้องเป็น 65536 ไบต์ (64 KB) พอดี',
+          };
+        }
+        return {
+          ok: true,
+          text: file.name + ' · 64 KB'
+            + (file.cells ? ' · รวม ' + file.cells + ' ช่องที่แก้' : '')
+            + checksumNote(file.bin)
+            + (file.fixedChecksum ? ' · แก้ checksum ' + file.fixedChecksum : ''),
+          file,
+        };
+      }
+      return { ok: false, text: 'ยังไม่มีไฟล์ (เปิดไฟล์ในหน้าตาราง หรือกด "เลือกไฟล์ .bin 64 KB")' };
+    },
+    setName(value) {
+      model.name = String(value ?? '');
+      model.nameTouched = true;
+      notify();
+    },
+    nameFor(file) {
+      return model.nameTouched && model.name.trim() ? fitName(model.name.trim()) : defaultName(file?.name);
+    },
+    async refresh() {
+      const blocked = status();
+      if (blocked) {
+        model.last = blocked;
+        model.tone = 'err';
+        notify();
+        return null;
+      }
+      return run('อ่านรายการช่อง…', async () => {
+        model.slots = await api.list(q.ch());
+        model.stage = 'อ่านรายการแล้ว';
+        model.last = 'รีเฟรชรายการช่องแล้ว';
+        model.tone = '';
+        return model.slots;
+      });
+    },
+    async store(slot) {
+      const blocked = writeStatus();
+      if (blocked) {
+        model.last = blocked;
+        model.tone = 'err';
+        notify();
+        return false;
+      }
+      const info = controller.fileInfo();
+      if (!info.ok) {
+        model.last = info.text;
+        model.tone = 'err';
+        notify();
+        return false;
+      }
+      let file = info.file;
+      let text = info.text;
+      if (info.needsExtend) {
+        try {
+          file = await q.extend32(info.file);
+          if (!file?.bin || file.bin.length !== 0x10000) throw new Error('ต่อไฟล์ 32 KB → 64 KB ไม่สำเร็จ');
+          text = file.name + ' · 64 KB'
+            + (file.cells ? ' · รวม ' + file.cells + ' ช่องที่แก้' : '')
+            + checksumNote(file.bin)
+            + (file.fixedChecksum ? ' · ' + file.fixedChecksum : '');
+        } catch (err) {
+          model.error = err.message;
+          model.last = err.message;
+          model.tone = 'err';
+          notify();
+          return false;
+        }
+      }
+      const name = controller.nameFor(file);
+      const current = model.slots?.find((row) => row.slot === slot);
+      const confirmText = 'เพิ่มไฟล์ลงช่อง ' + slot + ' ของเกจ?\nชื่อ: ' + name + '\nไฟล์: ' + text
+        + (current?.present ? '\n⚠️ ช่องนี้มีไฟล์ "' + current.name + '" อยู่ — จะถูกแทนที่' : '')
+        + '\nเก็บลงการ์ด SD เท่านั้น ยังไม่เขียนลง ECU';
+      if (!q.confirm(confirmText)) return false;
+      return run('ส่งไฟล์ไปที่เกจ…', async () => {
+        const result = await api.store(q.ch(), file.bin, slot, name, {
+          unix: Math.floor((q.now?.() ?? Date.now()) / 1000),
+          onUpload: (done, total) => {
+            model.pct = Math.round((done / total) * 100);
+            model.stage = 'ส่งไฟล์ไปที่เกจ ' + model.pct + '%';
+            notify();
+          },
+        });
+        model.pct = 100;
+        model.stage = 'เกจเก็บไฟล์ลง SD แล้ว';
+        model.last = 'เก็บในช่อง ' + slot + ' แล้ว · CRC32 ' + hex32(result.crc) + ' · ' + result.blocks
+          + ' บล็อก — แฟลชจากหน้าจอเกจ (ECU FILES) บนกล่องสำรองเท่านั้น';
+        model.tone = 'ok';
+        try { model.slots = await api.list(q.ch()); } catch { /* keep previous list */ }
+        return true;
+      });
+    },
+    async remove(slot) {
+      const blocked = writeStatus();
+      if (blocked) {
+        model.last = blocked;
+        model.tone = 'err';
+        notify();
+        return false;
+      }
+      const current = model.slots?.find((row) => row.slot === slot);
+      const confirmText = 'ลบไฟล์ในช่อง ' + slot
+        + (current?.present ? ' ("' + current.name + '")' : '')
+        + ' ออกจากการ์ด SD ของเกจ?\nECU ไม่ถูกแตะ';
+      if (!q.confirm(confirmText)) return false;
+      return run('ลบช่อง ' + slot + '…', async () => {
+        await api.del(q.ch(), slot);
+        model.stage = 'ลบแล้ว';
+        model.last = 'ลบช่อง ' + slot + ' แล้ว';
+        model.tone = 'ok';
+        try { model.slots = await api.list(q.ch()); } catch { /* keep previous list */ }
+        return true;
+      });
+    },
+  };
+  return controller;
+}
+
+export function renderSlotsHtml(slots, { disabled = false, canStore = false, canWrite = true } = {}) {
+  if (!slots) return '<div class="gs-empty">กด "รีเฟรชรายการช่อง" เพื่อดูไฟล์ในเกจ</div>';
+  const rows = [];
+  for (let slot = 1; slot <= SLOT_COUNT; slot++) {
+    const row = slots.find((item) => item.slot === slot) || { slot, present: false, reason: 'empty' };
+    const noSd = row.reason === 'nosd';
+    const badge = row.present
+      ? (row.valid
+        ? '<span class="badge badge-ok">ตรวจผ่าน</span>'
+        : '<span class="badge badge-err">' + esc(reasonTh(row.reason)) + '</span>')
+      : '<span class="badge">' + (noSd ? 'ไม่มีการ์ด SD' : 'ว่าง') + '</span>';
+    const sizeText = row.present ? ((row.size || 0) + ' ไบต์ · ') : '';
+    const info = row.present
+      ? sizeText + 'CRC ' + hex32(row.crc) + ' · ' + row.blocks + ' บล็อก · ' + fmtThai(row.received)
+      : (noSd ? 'ใส่การ์ด SD (FAT32) แล้วรีสตาร์ทเกจ' : 'กดเพิ่มไฟล์ลงช่องนี้ได้');
+    const download = row.present
+      ? '<button class="btn btn-sm" data-gs="download" data-slot="' + slot + '"' + (disabled ? ' disabled' : '') + '>ดาวน์โหลด</button>'
+      : '';
+    const manage = canWrite
+      ? '<button class="btn btn-sm btn-primary" data-gs="store" data-slot="' + slot + '"'
+        + (disabled || !canStore || noSd ? ' disabled' : '')
+        + '>เพิ่มไฟล์ลงช่อง ' + slot + '</button>'
+        + '<button class="btn btn-sm btn-ghost" data-gs="delete" data-slot="' + slot + '"'
+        + (disabled || !row.present ? ' disabled' : '')
+        + '>ลบไฟล์</button>'
+      : '';
+    rows.push(
+      '<div class="gs-slot" data-slot="' + slot + '"' + (row.present ? ' data-present="1"' : '') + '>'
+      + '<div class="gs-num">' + slot + '</div>'
+      + '<div class="gs-main"><div class="gs-name">'
+      + (row.present ? esc(row.name || ('slot' + slot)) : '— ว่าง —')
+      + ' ' + badge + '</div><div class="gs-info mono">' + esc(info) + '</div></div>'
+      + '<div class="gs-act">' + download + manage + '</div></div>',
+    );
+  }
+  return rows.join('');
+}
+
+export function initGaugeSlotsUi(q) {
+  const { $ } = q;
+  const card = $('#gsCard');
+  if (!card) return null;
+  let picked = null;
+  let lastHtml = null;
+  const controller = createSlotsController({
+    ...q,
+    getFile: () => ($('#gsSource')?.value === 'pick' ? picked : q.openedFile()),
+    onChange: () => paint(),
+  });
+
+  function paint() {
+    card.hidden = false;
+    const canManage = typeof q.allowed === 'function' ? !!q.allowed() : true;
+    card.querySelectorAll('[data-local-only]').forEach((el) => { el.hidden = !canManage; });
+    card.querySelectorAll('[data-public-only]').forEach((el) => { el.hidden = canManage; });
+    const model = controller.model;
+    const blocked = controller.status();
+    const info = controller.fileInfo();
+    $('#gsStatus').textContent = blocked && blocked !== 'กำลังทำงานอยู่'
+      ? blocked
+      : 'พร้อม · เฟิร์มแวร์เกจ ' + (q.info()?.fw || '?');
+    $('#gsFileInfo').textContent = info.text;
+    const nameInput = $('#gsName');
+    if (nameInput && document.activeElement !== nameInput) {
+      nameInput.value = info.ok ? controller.nameFor(info.file) : model.name;
+    }
+    $('#gsNameWarn').hidden = !(new TextEncoder().encode(String(nameInput?.value || '')).length > SLOT_NAME_MAX);
+    $('#gsStage').textContent = model.stage;
+    $('#gsPct').textContent = model.pct + '%';
+    $('#gsBar').style.width = model.pct + '%';
+    const last = $('#gsLast');
+    last.textContent = model.last;
+    last.dataset.tone = model.tone;
+    $('#gsRefresh').disabled = !!blocked;
+    const slots = model.slots || [1, 2, 3, 4].map((slot) => ({ slot, present: false, reason: 'empty' }));
+    const html = renderSlotsHtml(slots, {
+      disabled: !!blocked,
+      canStore: info.ok && canManage,
+      canWrite: canManage,
+    });
+    if (html !== lastHtml) {
+      lastHtml = html;
+      $('#gsSlots').innerHTML = html;
+    }
+  }
+
+  $('#gsRefresh')?.addEventListener('click', () => controller.refresh().catch((err) => q.toast(err.message, 'err')));
+  $('#gsName')?.addEventListener('input', (ev) => controller.setName(ev.target.value));
+  $('#gsSource')?.addEventListener('change', () => paint());
+  $('#gsPick')?.addEventListener('click', () => $('#gsFile').click());
+  $('#gsFile')?.addEventListener('change', (ev) => {
+    const file = ev.target.files[0];
+    ev.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      picked = { bin: new Uint8Array(reader.result), name: file.name };
+      $('#gsSource').value = 'pick';
+      controller.model.nameTouched = false;
+      paint();
+    };
+    reader.readAsArrayBuffer(file);
+  });
+  $('#gsSlots')?.addEventListener('click', (ev) => {
+    const btn = ev.target.closest?.('button[data-gs]');
+    if (!btn || btn.disabled) return;
+    const slot = Number(btn.dataset.slot);
+    const canManage = typeof q.allowed === 'function' ? !!q.allowed() : true;
+    if (btn.dataset.gs === 'download' || canManage) {
+      if (btn.dataset.gs === 'download') {
+        q.onDownloadSlot?.(slot, controller.model.slots?.find((row) => row.slot === slot));
+      } else {
+        (btn.dataset.gs === 'store' ? controller.store(slot) : controller.remove(slot))
+          .then((ok) => { if (ok) q.toast(controller.model.last, 'ok'); })
+          .catch((err) => q.toast(err.message, 'err'));
+      }
+    } else {
+      q.toast(LOCKED_MSG, 'err');
+    }
+  });
+  const ensureHomeManage = () => {
+    const home = document.getElementById('rhSd');
+    if (!home || home.querySelector('#gsHomeManage')) return;
+    const conn = home.querySelector('.rh-sd-conn') || home;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'gsHomeManage';
+    btn.className = 'rh-sd-btn';
+    btn.textContent = 'เพิ่ม / ลบไฟล์';
+    btn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const slotBtn = home.querySelector('[data-sd="1"]');
+      slotBtn?.click();
+    });
+    conn.appendChild(btn);
+  };
+  const homeRoot = document.getElementById('race') || document.body;
+  new MutationObserver(ensureHomeManage).observe(homeRoot, { childList: true, subtree: true });
+  ensureHomeManage();
+  setInterval(paint, 1000);
+  paint();
+  return controller;
+}
